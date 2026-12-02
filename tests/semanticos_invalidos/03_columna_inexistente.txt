@@ -1,0 +1,4 @@
+# Semantico invalido 3: columna inexistente en lista de campos, DONDE, ASIGNAR e INSERTAR
+seleccionar telefono, nombre de usuarios donde correo = 'a'
+actualizar productos asignar stock = 5 donde marca = 'x'
+insertar en usuarios (id, apodo) valores (1, 'z')

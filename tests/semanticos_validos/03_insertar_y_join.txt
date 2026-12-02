@@ -1,0 +1,4 @@
+# Semantico valido 3: INSERTAR sin lista de columnas (usuarios tiene 4) y JOIN entre tablas del catalogo semilla
+# (sin nombres calificados en la gramatica, el JOIN solo puede usar columnas que no se repiten entre las tablas)
+insertar en usuarios valores (10, 'Marta', 31, verdadero)
+seleccionar salario como s, categoria de empleados unir_interno productos es salario = precio donde no categoria es nulo

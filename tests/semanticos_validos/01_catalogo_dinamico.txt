@@ -1,0 +1,7 @@
+# Semantico valido 1: CREAR TABLA + INSERTAR + SELECCIONAR + ACTUALIZAR + ELIMINAR sobre la misma tabla (catalogo dinamico)
+crear tabla clientes (id entero clave_primaria, nombre texto no nulo, saldo decimal, activo booleano)
+insertar en clientes (id, nombre, saldo, activo) valores (1, 'Ana', 150.5, verdadero), (2, "Luis", 20, falso)
+seleccionar nombre, saldo de clientes donde activo = verdadero y saldo > 100 ordenar por nombre ascendente limitar 10
+actualizar clientes asignar saldo = 0 donde nombre = 'Luis'
+eliminar de clientes donde id entre 5 y 9
+mostrar tabla clientes

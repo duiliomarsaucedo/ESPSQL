@@ -1,0 +1,82 @@
+Entrada:
+seleccionar nombre, precio de productos donde precio entre 10 y 100 y categoria en ('hogar', 'ropa', "juguetes") y nombre parecido 'S%'
++----------------------+----------------------+--------+---------+------------------------------+
+| TOKEN                | LEXEMA               | LINEA  | COLUMNA | DESCRIPCION                  |
++----------------------+----------------------+--------+---------+------------------------------+
+| SELECCIONAR          | seleccionar          | 1      | 1       | Palabra reservada SELECT     |
+| IDENTIFICADOR        | nombre               | 1      | 13      | Nombre de tabla o campo      |
+| COMA                 | ,                    | 1      | 19      | Separador de lista           |
+| IDENTIFICADOR        | precio               | 1      | 21      | Nombre de tabla o campo      |
+| DE                   | de                   | 1      | 28      | Palabra reservada FROM       |
+| IDENTIFICADOR        | productos            | 1      | 31      | Nombre de tabla o campo      |
+| DONDE                | donde                | 1      | 41      | Palabra reservada WHERE      |
+| IDENTIFICADOR        | precio               | 1      | 47      | Nombre de tabla o campo      |
+| ENTRE                | entre                | 1      | 54      | Token reconocido por lexer   |
+| NUMERO               | 10                   | 1      | 60      | Literal numerico             |
+| Y                    | y                    | 1      | 63      | Token reconocido por lexer   |
+| NUMERO               | 100                  | 1      | 65      | Literal numerico             |
+| Y                    | y                    | 1      | 69      | Token reconocido por lexer   |
+| IDENTIFICADOR        | categoria            | 1      | 71      | Nombre de tabla o campo      |
+| EN                   | en                   | 1      | 81      | Token reconocido por lexer   |
+| PARIZQ               | (                    | 1      | 84      | Token reconocido por lexer   |
+| STRING_SIMPLE        | 'hogar'              | 1      | 85      | Token reconocido por lexer   |
+| COMA                 | ,                    | 1      | 92      | Separador de lista           |
+| STRING_SIMPLE        | 'ropa'               | 1      | 94      | Token reconocido por lexer   |
+| COMA                 | ,                    | 1      | 100     | Separador de lista           |
+| STRING               | "juguetes"           | 1      | 102     | Token reconocido por lexer   |
+| PARDER               | )                    | 1      | 112     | Token reconocido por lexer   |
+| Y                    | y                    | 1      | 114     | Token reconocido por lexer   |
+| IDENTIFICADOR        | nombre               | 1      | 116     | Nombre de tabla o campo      |
+| COMO                 | parecido             | 1      | 123     | Token reconocido por lexer   |
+| STRING_SIMPLE        | 'S%'                 | 1      | 132     | Token reconocido por lexer   |
++----------------------+----------------------+--------+---------+------------------------------+
+Resultado del analisis sintactico:
+Análisis sintáctico exitoso.
+Arbol sintactico personalizado:
+PROGRAMA
+└── CONSULTA
+    └── SELECCION
+        ├── CAMPOS
+        │   ├── CAMPO
+        │   │   └── nombre
+        │   └── CAMPO
+        │       └── precio
+        ├── TABLA
+        │   └── productos
+        └── DONDE
+            └── CONDICION
+                └── Y
+                    ├── CONDICION_ENTRE
+                    │   ├── CAMPO
+                    │   │   └── precio
+                    │   └── RANGO
+                    │       ├── VALOR
+                    │       │   └── 10
+                    │       └── VALOR
+                    │           └── 100
+                    ├── CONDICION_EN
+                    │   ├── CAMPO
+                    │   │   └── categoria
+                    │   └── VALORES
+                    │       ├── VALOR
+                    │       │   └── 'hogar'
+                    │       ├── VALOR
+                    │       │   └── 'ropa'
+                    │       └── VALOR
+                    │           └── "juguetes"
+                    └── CONDICION_COMO
+                        ├── CAMPO
+                        │   └── nombre
+                        └── 'S%'
+
+
+Resultado del analisis semantico:
+Analisis semantico exitoso.
+Tabla de simbolos:
+  - usuarios (id:ENTERO, nombre:TEXTO, edad:ENTERO, activo:BOOLEANO)
+  - productos (id:ENTERO, nombre:TEXTO, precio:DECIMAL, categoria:TEXTO)
+  - empleados (id:ENTERO, nombre:TEXTO, edad:ENTERO, salario:DECIMAL, ingreso:FECHA)
+SQL estandar traducido:
+SELECT nombre, precio
+FROM productos
+WHERE precio BETWEEN 10 AND 100 AND categoria IN ('hogar', 'ropa', 'juguetes') AND nombre LIKE 'S%';

@@ -1,0 +1,2 @@
+# Caso 5: falta la coma que separa las columnas
+seleccionar nombre edad de usuarios

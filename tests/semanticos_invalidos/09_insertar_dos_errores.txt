@@ -1,0 +1,2 @@
+# Semantico invalido 9: INSERTAR con lista de columnas: una columna inexistente Y numero de valores incorrecto en la misma sentencia
+insertar en usuarios (id, apodo, edad) valores (1, 'Pepe')

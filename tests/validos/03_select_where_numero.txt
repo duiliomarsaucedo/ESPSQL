@@ -1,0 +1,3 @@
+# Ejemplo valido 3
+# Demuestra operador y literal numerico
+seleccionar id de productos donde precio > 100

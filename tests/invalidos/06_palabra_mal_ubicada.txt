@@ -1,0 +1,2 @@
+# Caso 6: palabra reservada mal ubicada (DONDE antes de DE)
+seleccionar nombre donde edad > 18 de usuarios

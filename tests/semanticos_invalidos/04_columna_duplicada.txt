@@ -1,0 +1,2 @@
+# Semantico invalido 4: columna duplicada en CREAR TABLA
+crear tabla articulos (id entero, nombre texto, precio decimal, nombre texto, id grande)

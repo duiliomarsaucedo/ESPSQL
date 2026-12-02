@@ -1,0 +1,70 @@
+Entrada:
+crear tabla usuarios (id entero)
+crear tabla ventas (id entero)
+crear tabla ventas (codigo entero)
++----------------------+----------------------+--------+---------+------------------------------+
+| TOKEN                | LEXEMA               | LINEA  | COLUMNA | DESCRIPCION                  |
++----------------------+----------------------+--------+---------+------------------------------+
+| CREAR                | crear                | 1      | 1       | Token reconocido por lexer   |
+| TABLA                | tabla                | 1      | 7       | Token reconocido por lexer   |
+| IDENTIFICADOR        | usuarios             | 1      | 13      | Nombre de tabla o campo      |
+| PARIZQ               | (                    | 1      | 22      | Token reconocido por lexer   |
+| IDENTIFICADOR        | id                   | 1      | 23      | Nombre de tabla o campo      |
+| ENTERO               | entero               | 1      | 26      | Token reconocido por lexer   |
+| PARDER               | )                    | 1      | 32      | Token reconocido por lexer   |
+| CREAR                | crear                | 2      | 1       | Token reconocido por lexer   |
+| TABLA                | tabla                | 2      | 7       | Token reconocido por lexer   |
+| IDENTIFICADOR        | ventas               | 2      | 13      | Nombre de tabla o campo      |
+| PARIZQ               | (                    | 2      | 20      | Token reconocido por lexer   |
+| IDENTIFICADOR        | id                   | 2      | 21      | Nombre de tabla o campo      |
+| ENTERO               | entero               | 2      | 24      | Token reconocido por lexer   |
+| PARDER               | )                    | 2      | 30      | Token reconocido por lexer   |
+| CREAR                | crear                | 3      | 1       | Token reconocido por lexer   |
+| TABLA                | tabla                | 3      | 7       | Token reconocido por lexer   |
+| IDENTIFICADOR        | ventas               | 3      | 13      | Nombre de tabla o campo      |
+| PARIZQ               | (                    | 3      | 20      | Token reconocido por lexer   |
+| IDENTIFICADOR        | codigo               | 3      | 21      | Nombre de tabla o campo      |
+| ENTERO               | entero               | 3      | 28      | Token reconocido por lexer   |
+| PARDER               | )                    | 3      | 34      | Token reconocido por lexer   |
++----------------------+----------------------+--------+---------+------------------------------+
+Resultado del analisis sintactico:
+Análisis sintáctico exitoso.
+Arbol sintactico personalizado:
+PROGRAMA
+├── CREACION_TABLA
+│   ├── TABLA
+│   │   └── usuarios
+│   └── DEFINICION_COLUMNAS
+│       └── COLUMNA
+│           ├── id
+│           └── TIPO_DATO
+│               └── entero
+├── CREACION_TABLA
+│   ├── TABLA
+│   │   └── ventas
+│   └── DEFINICION_COLUMNAS
+│       └── COLUMNA
+│           ├── id
+│           └── TIPO_DATO
+│               └── entero
+└── CREACION_TABLA
+    ├── TABLA
+    │   └── ventas
+    └── DEFINICION_COLUMNAS
+        └── COLUMNA
+            ├── codigo
+            └── TIPO_DATO
+                └── entero
+
+
+Resultado del analisis semantico:
+Total de errores semanticos encontrados: 2
+  Error semantico 1:
+    Linea: 1
+    Columna: 13
+    Descripcion: ERROR: la tabla 'usuarios' ya existe.
+  Error semantico 2:
+    Linea: 3
+    Columna: 13
+    Descripcion: ERROR: la tabla 'ventas' ya existe.
+No se genero la traduccion: una consulta con errores semanticos no se traduce.

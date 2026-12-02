@@ -1,0 +1,101 @@
+Entrada:
+seleccionar distinto categoria, promedio(precio) de productos donde precio > 10 y nombre parecido '%a%' o categoria en ('ropa', 'hogar') agrupar por categoria tener categoria != 'otros'
++----------------------+----------------------+--------+---------+------------------------------+
+| TOKEN                | LEXEMA               | LINEA  | COLUMNA | DESCRIPCION                  |
++----------------------+----------------------+--------+---------+------------------------------+
+| SELECCIONAR          | seleccionar          | 1      | 1       | Palabra reservada SELECT     |
+| DISTINTO             | distinto             | 1      | 13      | Token reconocido por lexer   |
+| IDENTIFICADOR        | categoria            | 1      | 22      | Nombre de tabla o campo      |
+| COMA                 | ,                    | 1      | 31      | Separador de lista           |
+| PROMEDIO             | promedio             | 1      | 33      | Token reconocido por lexer   |
+| PARIZQ               | (                    | 1      | 41      | Token reconocido por lexer   |
+| IDENTIFICADOR        | precio               | 1      | 42      | Nombre de tabla o campo      |
+| PARDER               | )                    | 1      | 48      | Token reconocido por lexer   |
+| DE                   | de                   | 1      | 50      | Palabra reservada FROM       |
+| IDENTIFICADOR        | productos            | 1      | 53      | Nombre de tabla o campo      |
+| DONDE                | donde                | 1      | 63      | Palabra reservada WHERE      |
+| IDENTIFICADOR        | precio               | 1      | 69      | Nombre de tabla o campo      |
+| MAYOR                | >                    | 1      | 76      | Operador mayor que           |
+| NUMERO               | 10                   | 1      | 78      | Literal numerico             |
+| Y                    | y                    | 1      | 81      | Token reconocido por lexer   |
+| IDENTIFICADOR        | nombre               | 1      | 83      | Nombre de tabla o campo      |
+| COMO                 | parecido             | 1      | 90      | Token reconocido por lexer   |
+| STRING_SIMPLE        | '%a%'                | 1      | 99      | Token reconocido por lexer   |
+| O                    | o                    | 1      | 105     | Token reconocido por lexer   |
+| IDENTIFICADOR        | categoria            | 1      | 107     | Nombre de tabla o campo      |
+| EN                   | en                   | 1      | 117     | Token reconocido por lexer   |
+| PARIZQ               | (                    | 1      | 120     | Token reconocido por lexer   |
+| STRING_SIMPLE        | 'ropa'               | 1      | 121     | Token reconocido por lexer   |
+| COMA                 | ,                    | 1      | 127     | Separador de lista           |
+| STRING_SIMPLE        | 'hogar'              | 1      | 129     | Token reconocido por lexer   |
+| PARDER               | )                    | 1      | 136     | Token reconocido por lexer   |
+| AGRUPAR              | agrupar              | 1      | 138     | Token reconocido por lexer   |
+| POR                  | por                  | 1      | 146     | Token reconocido por lexer   |
+| IDENTIFICADOR        | categoria            | 1      | 150     | Nombre de tabla o campo      |
+| TENER                | tener                | 1      | 160     | Token reconocido por lexer   |
+| IDENTIFICADOR        | categoria            | 1      | 166     | Nombre de tabla o campo      |
+| DIFERENTE            | !=                   | 1      | 176     | Token reconocido por lexer   |
+| STRING_SIMPLE        | 'otros'              | 1      | 179     | Token reconocido por lexer   |
++----------------------+----------------------+--------+---------+------------------------------+
+Resultado del analisis sintactico:
+Análisis sintáctico exitoso.
+Arbol sintactico personalizado:
+PROGRAMA
+└── CONSULTA
+    └── SELECCION
+        ├── CAMPOS
+        │   ├── CAMPO
+        │   │   └── categoria
+        │   └── FUNCION_AGREGACION
+        │       ├── PROMEDIO
+        │       └── precio
+        ├── TABLA
+        │   └── productos
+        ├── DONDE
+        │   └── CONDICION
+        │       └── O
+        │           ├── Y
+        │           │   ├── CONDICION
+        │           │   │   ├── CAMPO
+        │           │   │   │   └── precio
+        │           │   │   ├── OPERADOR
+        │           │   │   │   └── >
+        │           │   │   └── VALOR
+        │           │   │       └── 10
+        │           │   └── CONDICION_COMO
+        │           │       ├── CAMPO
+        │           │       │   └── nombre
+        │           │       └── '%a%'
+        │           └── CONDICION_EN
+        │               ├── CAMPO
+        │               │   └── categoria
+        │               └── VALORES
+        │                   ├── VALOR
+        │                   │   └── 'ropa'
+        │                   └── VALOR
+        │                       └── 'hogar'
+        └── AGRUPAR
+            ├── AGRUPACION
+            │   └── categoria
+            └── CONDICION
+                └── CONDICION
+                    ├── CAMPO
+                    │   └── categoria
+                    ├── OPERADOR
+                    │   └── !=
+                    └── VALOR
+                        └── 'otros'
+
+
+Resultado del analisis semantico:
+Analisis semantico exitoso.
+Tabla de simbolos:
+  - usuarios (id:ENTERO, nombre:TEXTO, edad:ENTERO, activo:BOOLEANO)
+  - productos (id:ENTERO, nombre:TEXTO, precio:DECIMAL, categoria:TEXTO)
+  - empleados (id:ENTERO, nombre:TEXTO, edad:ENTERO, salario:DECIMAL, ingreso:FECHA)
+SQL estandar traducido:
+SELECT DISTINCT categoria, AVG(precio)
+FROM productos
+WHERE precio > 10 AND nombre LIKE '%a%' OR categoria IN ('ropa', 'hogar')
+GROUP BY categoria
+HAVING categoria <> 'otros';

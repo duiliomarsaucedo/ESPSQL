@@ -1,0 +1,256 @@
+Entrada:
+crear tabla clientes (id entero clave_primaria, nombre texto no nulo, saldo decimal, activo booleano)
+insertar en clientes (id, nombre, saldo, activo) valores (1, 'Ana', 150.5, verdadero), (2, "Luis", 20, falso)
+seleccionar nombre, saldo de clientes donde activo = verdadero y saldo > 100 ordenar por nombre ascendente limitar 10
+actualizar clientes asignar saldo = 0 donde nombre = 'Luis'
+eliminar de clientes donde id entre 5 y 9
+mostrar tabla clientes
++----------------------+----------------------+--------+---------+------------------------------+
+| TOKEN                | LEXEMA               | LINEA  | COLUMNA | DESCRIPCION                  |
++----------------------+----------------------+--------+---------+------------------------------+
+| CREAR                | crear                | 1      | 1       | Token reconocido por lexer   |
+| TABLA                | tabla                | 1      | 7       | Token reconocido por lexer   |
+| IDENTIFICADOR        | clientes             | 1      | 13      | Nombre de tabla o campo      |
+| PARIZQ               | (                    | 1      | 22      | Token reconocido por lexer   |
+| IDENTIFICADOR        | id                   | 1      | 23      | Nombre de tabla o campo      |
+| ENTERO               | entero               | 1      | 26      | Token reconocido por lexer   |
+| CLAVE_PRIMARIA       | clave_primaria       | 1      | 33      | Token reconocido por lexer   |
+| COMA                 | ,                    | 1      | 47      | Separador de lista           |
+| IDENTIFICADOR        | nombre               | 1      | 49      | Nombre de tabla o campo      |
+| TEXTO                | texto                | 1      | 56      | Token reconocido por lexer   |
+| NO                   | no                   | 1      | 62      | Token reconocido por lexer   |
+| NULO                 | nulo                 | 1      | 65      | Token reconocido por lexer   |
+| COMA                 | ,                    | 1      | 69      | Separador de lista           |
+| IDENTIFICADOR        | saldo                | 1      | 71      | Nombre de tabla o campo      |
+| DECIMAL              | decimal              | 1      | 77      | Token reconocido por lexer   |
+| COMA                 | ,                    | 1      | 84      | Separador de lista           |
+| IDENTIFICADOR        | activo               | 1      | 86      | Nombre de tabla o campo      |
+| BOOLEANO             | booleano             | 1      | 93      | Token reconocido por lexer   |
+| PARDER               | )                    | 1      | 101     | Token reconocido por lexer   |
+| INSERTAR             | insertar             | 2      | 1       | Token reconocido por lexer   |
+| EN                   | en                   | 2      | 10      | Token reconocido por lexer   |
+| IDENTIFICADOR        | clientes             | 2      | 13      | Nombre de tabla o campo      |
+| PARIZQ               | (                    | 2      | 22      | Token reconocido por lexer   |
+| IDENTIFICADOR        | id                   | 2      | 23      | Nombre de tabla o campo      |
+| COMA                 | ,                    | 2      | 25      | Separador de lista           |
+| IDENTIFICADOR        | nombre               | 2      | 27      | Nombre de tabla o campo      |
+| COMA                 | ,                    | 2      | 33      | Separador de lista           |
+| IDENTIFICADOR        | saldo                | 2      | 35      | Nombre de tabla o campo      |
+| COMA                 | ,                    | 2      | 40      | Separador de lista           |
+| IDENTIFICADOR        | activo               | 2      | 42      | Nombre de tabla o campo      |
+| PARDER               | )                    | 2      | 48      | Token reconocido por lexer   |
+| VALORES              | valores              | 2      | 50      | Token reconocido por lexer   |
+| PARIZQ               | (                    | 2      | 58      | Token reconocido por lexer   |
+| NUMERO               | 1                    | 2      | 59      | Literal numerico             |
+| COMA                 | ,                    | 2      | 60      | Separador de lista           |
+| STRING_SIMPLE        | 'Ana'                | 2      | 62      | Token reconocido por lexer   |
+| COMA                 | ,                    | 2      | 67      | Separador de lista           |
+| NUMERO               | 150.5                | 2      | 69      | Literal numerico             |
+| COMA                 | ,                    | 2      | 74      | Separador de lista           |
+| VERDADERO            | verdadero            | 2      | 76      | Token reconocido por lexer   |
+| PARDER               | )                    | 2      | 85      | Token reconocido por lexer   |
+| COMA                 | ,                    | 2      | 86      | Separador de lista           |
+| PARIZQ               | (                    | 2      | 88      | Token reconocido por lexer   |
+| NUMERO               | 2                    | 2      | 89      | Literal numerico             |
+| COMA                 | ,                    | 2      | 90      | Separador de lista           |
+| STRING               | "Luis"               | 2      | 92      | Token reconocido por lexer   |
+| COMA                 | ,                    | 2      | 98      | Separador de lista           |
+| NUMERO               | 20                   | 2      | 100     | Literal numerico             |
+| COMA                 | ,                    | 2      | 102     | Separador de lista           |
+| FALSO                | falso                | 2      | 104     | Token reconocido por lexer   |
+| PARDER               | )                    | 2      | 109     | Token reconocido por lexer   |
+| SELECCIONAR          | seleccionar          | 3      | 1       | Palabra reservada SELECT     |
+| IDENTIFICADOR        | nombre               | 3      | 13      | Nombre de tabla o campo      |
+| COMA                 | ,                    | 3      | 19      | Separador de lista           |
+| IDENTIFICADOR        | saldo                | 3      | 21      | Nombre de tabla o campo      |
+| DE                   | de                   | 3      | 27      | Palabra reservada FROM       |
+| IDENTIFICADOR        | clientes             | 3      | 30      | Nombre de tabla o campo      |
+| DONDE                | donde                | 3      | 39      | Palabra reservada WHERE      |
+| IDENTIFICADOR        | activo               | 3      | 45      | Nombre de tabla o campo      |
+| IGUAL                | =                    | 3      | 52      | Operador de igualdad         |
+| VERDADERO            | verdadero            | 3      | 54      | Token reconocido por lexer   |
+| Y                    | y                    | 3      | 64      | Token reconocido por lexer   |
+| IDENTIFICADOR        | saldo                | 3      | 66      | Nombre de tabla o campo      |
+| MAYOR                | >                    | 3      | 72      | Operador mayor que           |
+| NUMERO               | 100                  | 3      | 74      | Literal numerico             |
+| ORDENAR              | ordenar              | 3      | 78      | Token reconocido por lexer   |
+| POR                  | por                  | 3      | 86      | Token reconocido por lexer   |
+| IDENTIFICADOR        | nombre               | 3      | 90      | Nombre de tabla o campo      |
+| ASCENDENTE           | ascendente           | 3      | 97      | Token reconocido por lexer   |
+| LIMITAR              | limitar              | 3      | 108     | Token reconocido por lexer   |
+| NUMERO               | 10                   | 3      | 116     | Literal numerico             |
+| ACTUALIZAR           | actualizar           | 4      | 1       | Token reconocido por lexer   |
+| IDENTIFICADOR        | clientes             | 4      | 12      | Nombre de tabla o campo      |
+| ASIGNAR              | asignar              | 4      | 21      | Token reconocido por lexer   |
+| IDENTIFICADOR        | saldo                | 4      | 29      | Nombre de tabla o campo      |
+| IGUAL                | =                    | 4      | 35      | Operador de igualdad         |
+| NUMERO               | 0                    | 4      | 37      | Literal numerico             |
+| DONDE                | donde                | 4      | 39      | Palabra reservada WHERE      |
+| IDENTIFICADOR        | nombre               | 4      | 45      | Nombre de tabla o campo      |
+| IGUAL                | =                    | 4      | 52      | Operador de igualdad         |
+| STRING_SIMPLE        | 'Luis'               | 4      | 54      | Token reconocido por lexer   |
+| ELIMINAR             | eliminar             | 5      | 1       | Token reconocido por lexer   |
+| DE                   | de                   | 5      | 10      | Palabra reservada FROM       |
+| IDENTIFICADOR        | clientes             | 5      | 13      | Nombre de tabla o campo      |
+| DONDE                | donde                | 5      | 22      | Palabra reservada WHERE      |
+| IDENTIFICADOR        | id                   | 5      | 28      | Nombre de tabla o campo      |
+| ENTRE                | entre                | 5      | 31      | Token reconocido por lexer   |
+| NUMERO               | 5                    | 5      | 37      | Literal numerico             |
+| Y                    | y                    | 5      | 39      | Token reconocido por lexer   |
+| NUMERO               | 9                    | 5      | 41      | Literal numerico             |
+| MOSTRAR              | mostrar              | 6      | 1       | Token reconocido por lexer   |
+| TABLA                | tabla                | 6      | 9       | Token reconocido por lexer   |
+| IDENTIFICADOR        | clientes             | 6      | 15      | Nombre de tabla o campo      |
++----------------------+----------------------+--------+---------+------------------------------+
+Resultado del analisis sintactico:
+Análisis sintáctico exitoso.
+Arbol sintactico personalizado:
+PROGRAMA
+├── CREACION_TABLA
+│   ├── TABLA
+│   │   └── clientes
+│   └── DEFINICION_COLUMNAS
+│       ├── COLUMNA
+│       │   ├── id
+│       │   ├── TIPO_DATO
+│       │   │   └── entero
+│       │   └── RESTRICCION
+│       │       └── CLAVE_PRIMARIA
+│       ├── COLUMNA
+│       │   ├── nombre
+│       │   ├── TIPO_DATO
+│       │   │   └── texto
+│       │   └── RESTRICCION
+│       │       └── NONULO
+│       ├── COLUMNA
+│       │   ├── saldo
+│       │   └── TIPO_DATO
+│       │       └── decimal
+│       └── COLUMNA
+│           ├── activo
+│           └── TIPO_DATO
+│               └── booleano
+├── INSERCION
+│   ├── TABLA
+│   │   └── clientes
+│   ├── COLUMNAS
+│   │   ├── id
+│   │   ├── nombre
+│   │   ├── saldo
+│   │   └── activo
+│   └── VALORES_INSERTAR
+│       ├── LISTA_VALORES
+│       │   ├── VALOR
+│       │   │   └── 1
+│       │   ├── VALOR
+│       │   │   └── 'Ana'
+│       │   ├── VALOR
+│       │   │   └── 150.5
+│       │   └── VALOR
+│       │       └── verdadero
+│       └── LISTA_VALORES
+│           ├── VALOR
+│           │   └── 2
+│           ├── VALOR
+│           │   └── "Luis"
+│           ├── VALOR
+│           │   └── 20
+│           └── VALOR
+│               └── falso
+├── CONSULTA
+│   └── SELECCION
+│       ├── CAMPOS
+│       │   ├── CAMPO
+│       │   │   └── nombre
+│       │   └── CAMPO
+│       │       └── saldo
+│       ├── TABLA
+│       │   └── clientes
+│       ├── DONDE
+│       │   └── CONDICION
+│       │       └── Y
+│       │           ├── CONDICION
+│       │           │   ├── CAMPO
+│       │           │   │   └── activo
+│       │           │   ├── OPERADOR
+│       │           │   │   └── =
+│       │           │   └── VALOR
+│       │           │       └── verdadero
+│       │           └── CONDICION
+│       │               ├── CAMPO
+│       │               │   └── saldo
+│       │               ├── OPERADOR
+│       │               │   └── >
+│       │               └── VALOR
+│       │                   └── 100
+│       ├── ORDENAR
+│       │   └── ORDENAMIENTO
+│       │       └── CAMPO_ORDENADO
+│       │           ├── nombre
+│       │           └── ASCENDENTE
+│       └── LIMITAR
+│           └── 10
+├── ACTUALIZACION
+│   ├── TABLA
+│   │   └── clientes
+│   ├── ASIGNACIONES
+│   │   └── ASIGNACION
+│   │       ├── saldo
+│   │       └── VALOR
+│   │           └── 0
+│   └── DONDE
+│       └── CONDICION
+│           └── CONDICION
+│               ├── CAMPO
+│               │   └── nombre
+│               ├── OPERADOR
+│               │   └── =
+│               └── VALOR
+│                   └── 'Luis'
+├── ELIMINACION
+│   ├── TABLA
+│   │   └── clientes
+│   └── DONDE
+│       └── CONDICION
+│           └── CONDICION_ENTRE
+│               ├── CAMPO
+│               │   └── id
+│               └── RANGO
+│                   ├── VALOR
+│                   │   └── 5
+│                   └── VALOR
+│                       └── 9
+└── MOSTRAR
+    ├── tabla
+    └── clientes
+
+
+Resultado del analisis semantico:
+Analisis semantico exitoso.
+Tabla de simbolos:
+  - usuarios (id:ENTERO, nombre:TEXTO, edad:ENTERO, activo:BOOLEANO)
+  - productos (id:ENTERO, nombre:TEXTO, precio:DECIMAL, categoria:TEXTO)
+  - empleados (id:ENTERO, nombre:TEXTO, edad:ENTERO, salario:DECIMAL, ingreso:FECHA)
+  - clientes (id:ENTERO, nombre:TEXTO, saldo:DECIMAL, activo:BOOLEANO)
+SQL estandar traducido:
+CREATE TABLE clientes (
+    id INT PRIMARY KEY,
+    nombre VARCHAR(255) NOT NULL,
+    saldo DECIMAL,
+    activo BOOLEAN
+);
+INSERT INTO clientes (id, nombre, saldo, activo)
+VALUES (1, 'Ana', 150.5, TRUE), (2, 'Luis', 20, FALSE);
+SELECT nombre, saldo
+FROM clientes
+WHERE activo = TRUE AND saldo > 100
+ORDER BY nombre ASC
+LIMIT 10;
+UPDATE clientes
+SET saldo = 0
+WHERE nombre = 'Luis';
+DELETE FROM clientes
+WHERE id BETWEEN 5 AND 9;
+SELECT column_name, data_type, is_nullable
+FROM information_schema.columns
+WHERE table_name = 'clientes';

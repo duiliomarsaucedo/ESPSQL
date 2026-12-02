@@ -1,0 +1,9 @@
+# Semantico valido 4: ciclo de vida completo sobre tablas creadas en el mismo script (catalogo dinamico)
+crear tabla departamentos (codigo entero clave_primaria, titulo texto no nulo, presupuesto decimal)
+crear tabla personal (id entero clave_primaria, nombre texto no nulo, sueldo decimal, depto entero, ingreso fecha)
+insertar en departamentos valores (1, 'Ventas', 5000.50), (2, 'Soporte', 3000)
+insertar en personal (id, nombre, sueldo, depto, ingreso) valores (1, 'Ana', 1200.5, 1, '2020-01-15'), (2, 'Luis', 900, 2, '2021-06-01')
+actualizar personal asignar sueldo = 1500 donde nombre = 'Ana'
+seleccionar titulo, suma(sueldo) de personal unir_interno departamentos es depto = codigo donde sueldo > 100 y no ingreso es nulo agrupar por titulo tener titulo != 'Archivo' ordenar por titulo descendente limitar 5 saltar 1
+eliminar de personal donde sueldo entre 0 y 100
+mostrar tabla personal

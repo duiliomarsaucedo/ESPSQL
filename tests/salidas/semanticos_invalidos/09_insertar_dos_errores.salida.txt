@@ -1,0 +1,52 @@
+Entrada:
+insertar en usuarios (id, apodo, edad) valores (1, 'Pepe')
++----------------------+----------------------+--------+---------+------------------------------+
+| TOKEN                | LEXEMA               | LINEA  | COLUMNA | DESCRIPCION                  |
++----------------------+----------------------+--------+---------+------------------------------+
+| INSERTAR             | insertar             | 1      | 1       | Token reconocido por lexer   |
+| EN                   | en                   | 1      | 10      | Token reconocido por lexer   |
+| IDENTIFICADOR        | usuarios             | 1      | 13      | Nombre de tabla o campo      |
+| PARIZQ               | (                    | 1      | 22      | Token reconocido por lexer   |
+| IDENTIFICADOR        | id                   | 1      | 23      | Nombre de tabla o campo      |
+| COMA                 | ,                    | 1      | 25      | Separador de lista           |
+| IDENTIFICADOR        | apodo                | 1      | 27      | Nombre de tabla o campo      |
+| COMA                 | ,                    | 1      | 32      | Separador de lista           |
+| IDENTIFICADOR        | edad                 | 1      | 34      | Nombre de tabla o campo      |
+| PARDER               | )                    | 1      | 38      | Token reconocido por lexer   |
+| VALORES              | valores              | 1      | 40      | Token reconocido por lexer   |
+| PARIZQ               | (                    | 1      | 48      | Token reconocido por lexer   |
+| NUMERO               | 1                    | 1      | 49      | Literal numerico             |
+| COMA                 | ,                    | 1      | 50      | Separador de lista           |
+| STRING_SIMPLE        | 'Pepe'               | 1      | 52      | Token reconocido por lexer   |
+| PARDER               | )                    | 1      | 58      | Token reconocido por lexer   |
++----------------------+----------------------+--------+---------+------------------------------+
+Resultado del analisis sintactico:
+Análisis sintáctico exitoso.
+Arbol sintactico personalizado:
+PROGRAMA
+└── INSERCION
+    ├── TABLA
+    │   └── usuarios
+    ├── COLUMNAS
+    │   ├── id
+    │   ├── apodo
+    │   └── edad
+    └── VALORES_INSERTAR
+        └── LISTA_VALORES
+            ├── VALOR
+            │   └── 1
+            └── VALOR
+                └── 'Pepe'
+
+
+Resultado del analisis semantico:
+Total de errores semanticos encontrados: 2
+  Error semantico 1:
+    Linea: 1
+    Columna: 27
+    Descripcion: ERROR: la columna 'apodo' no existe en la tabla 'usuarios'.
+  Error semantico 2:
+    Linea: 1
+    Columna: 49
+    Descripcion: ERROR: el numero de valores (2) no coincide con el numero de columnas (3) de la tabla 'usuarios'.
+No se genero la traduccion: una consulta con errores semanticos no se traduce.

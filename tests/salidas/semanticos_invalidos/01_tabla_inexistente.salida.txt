@@ -1,0 +1,120 @@
+Entrada:
+seleccionar nombre de clientes donde edad > 3
+insertar en pedidos valores (1, 2)
+actualizar facturas asignar total = 5
+eliminar de ventas donde id = 1
+mostrar tabla proveedores
++----------------------+----------------------+--------+---------+------------------------------+
+| TOKEN                | LEXEMA               | LINEA  | COLUMNA | DESCRIPCION                  |
++----------------------+----------------------+--------+---------+------------------------------+
+| SELECCIONAR          | seleccionar          | 1      | 1       | Palabra reservada SELECT     |
+| IDENTIFICADOR        | nombre               | 1      | 13      | Nombre de tabla o campo      |
+| DE                   | de                   | 1      | 20      | Palabra reservada FROM       |
+| IDENTIFICADOR        | clientes             | 1      | 23      | Nombre de tabla o campo      |
+| DONDE                | donde                | 1      | 32      | Palabra reservada WHERE      |
+| IDENTIFICADOR        | edad                 | 1      | 38      | Nombre de tabla o campo      |
+| MAYOR                | >                    | 1      | 43      | Operador mayor que           |
+| NUMERO               | 3                    | 1      | 45      | Literal numerico             |
+| INSERTAR             | insertar             | 2      | 1       | Token reconocido por lexer   |
+| EN                   | en                   | 2      | 10      | Token reconocido por lexer   |
+| IDENTIFICADOR        | pedidos              | 2      | 13      | Nombre de tabla o campo      |
+| VALORES              | valores              | 2      | 21      | Token reconocido por lexer   |
+| PARIZQ               | (                    | 2      | 29      | Token reconocido por lexer   |
+| NUMERO               | 1                    | 2      | 30      | Literal numerico             |
+| COMA                 | ,                    | 2      | 31      | Separador de lista           |
+| NUMERO               | 2                    | 2      | 33      | Literal numerico             |
+| PARDER               | )                    | 2      | 34      | Token reconocido por lexer   |
+| ACTUALIZAR           | actualizar           | 3      | 1       | Token reconocido por lexer   |
+| IDENTIFICADOR        | facturas             | 3      | 12      | Nombre de tabla o campo      |
+| ASIGNAR              | asignar              | 3      | 21      | Token reconocido por lexer   |
+| IDENTIFICADOR        | total                | 3      | 29      | Nombre de tabla o campo      |
+| IGUAL                | =                    | 3      | 35      | Operador de igualdad         |
+| NUMERO               | 5                    | 3      | 37      | Literal numerico             |
+| ELIMINAR             | eliminar             | 4      | 1       | Token reconocido por lexer   |
+| DE                   | de                   | 4      | 10      | Palabra reservada FROM       |
+| IDENTIFICADOR        | ventas               | 4      | 13      | Nombre de tabla o campo      |
+| DONDE                | donde                | 4      | 20      | Palabra reservada WHERE      |
+| IDENTIFICADOR        | id                   | 4      | 26      | Nombre de tabla o campo      |
+| IGUAL                | =                    | 4      | 29      | Operador de igualdad         |
+| NUMERO               | 1                    | 4      | 31      | Literal numerico             |
+| MOSTRAR              | mostrar              | 5      | 1       | Token reconocido por lexer   |
+| TABLA                | tabla                | 5      | 9       | Token reconocido por lexer   |
+| IDENTIFICADOR        | proveedores          | 5      | 15      | Nombre de tabla o campo      |
++----------------------+----------------------+--------+---------+------------------------------+
+Resultado del analisis sintactico:
+Análisis sintáctico exitoso.
+Arbol sintactico personalizado:
+PROGRAMA
+├── CONSULTA
+│   └── SELECCION
+│       ├── CAMPOS
+│       │   └── CAMPO
+│       │       └── nombre
+│       ├── TABLA
+│       │   └── clientes
+│       └── DONDE
+│           └── CONDICION
+│               └── CONDICION
+│                   ├── CAMPO
+│                   │   └── edad
+│                   ├── OPERADOR
+│                   │   └── >
+│                   └── VALOR
+│                       └── 3
+├── INSERCION
+│   ├── TABLA
+│   │   └── pedidos
+│   └── VALORES_INSERTAR
+│       └── LISTA_VALORES
+│           ├── VALOR
+│           │   └── 1
+│           └── VALOR
+│               └── 2
+├── ACTUALIZACION
+│   ├── TABLA
+│   │   └── facturas
+│   └── ASIGNACIONES
+│       └── ASIGNACION
+│           ├── total
+│           └── VALOR
+│               └── 5
+├── ELIMINACION
+│   ├── TABLA
+│   │   └── ventas
+│   └── DONDE
+│       └── CONDICION
+│           └── CONDICION
+│               ├── CAMPO
+│               │   └── id
+│               ├── OPERADOR
+│               │   └── =
+│               └── VALOR
+│                   └── 1
+└── MOSTRAR
+    ├── tabla
+    └── proveedores
+
+
+Resultado del analisis semantico:
+Total de errores semanticos encontrados: 5
+  Error semantico 1:
+    Linea: 1
+    Columna: 23
+    Descripcion: ERROR: la tabla 'clientes' no existe.
+  Error semantico 2:
+    Linea: 2
+    Columna: 13
+    Descripcion: ERROR: la tabla 'pedidos' no existe.
+  Error semantico 3:
+    Linea: 3
+    Columna: 12
+    Descripcion: ERROR: la tabla 'facturas' no existe.
+  Error semantico 4:
+    Linea: 4
+    Columna: 13
+    Descripcion: ERROR: la tabla 'ventas' no existe.
+  Error semantico 5:
+    Linea: 5
+    Columna: 15
+    Descripcion: ERROR: la tabla 'proveedores' no existe.
+No se genero la traduccion: una consulta con errores semanticos no se traduce.

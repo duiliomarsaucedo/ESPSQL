@@ -1,0 +1,118 @@
+Entrada:
+seleccionar telefono, nombre de usuarios donde correo = 'a'
+actualizar productos asignar stock = 5 donde marca = 'x'
+insertar en usuarios (id, apodo) valores (1, 'z')
++----------------------+----------------------+--------+---------+------------------------------+
+| TOKEN                | LEXEMA               | LINEA  | COLUMNA | DESCRIPCION                  |
++----------------------+----------------------+--------+---------+------------------------------+
+| SELECCIONAR          | seleccionar          | 1      | 1       | Palabra reservada SELECT     |
+| IDENTIFICADOR        | telefono             | 1      | 13      | Nombre de tabla o campo      |
+| COMA                 | ,                    | 1      | 21      | Separador de lista           |
+| IDENTIFICADOR        | nombre               | 1      | 23      | Nombre de tabla o campo      |
+| DE                   | de                   | 1      | 30      | Palabra reservada FROM       |
+| IDENTIFICADOR        | usuarios             | 1      | 33      | Nombre de tabla o campo      |
+| DONDE                | donde                | 1      | 42      | Palabra reservada WHERE      |
+| IDENTIFICADOR        | correo               | 1      | 48      | Nombre de tabla o campo      |
+| IGUAL                | =                    | 1      | 55      | Operador de igualdad         |
+| STRING_SIMPLE        | 'a'                  | 1      | 57      | Token reconocido por lexer   |
+| ACTUALIZAR           | actualizar           | 2      | 1       | Token reconocido por lexer   |
+| IDENTIFICADOR        | productos            | 2      | 12      | Nombre de tabla o campo      |
+| ASIGNAR              | asignar              | 2      | 22      | Token reconocido por lexer   |
+| IDENTIFICADOR        | stock                | 2      | 30      | Nombre de tabla o campo      |
+| IGUAL                | =                    | 2      | 36      | Operador de igualdad         |
+| NUMERO               | 5                    | 2      | 38      | Literal numerico             |
+| DONDE                | donde                | 2      | 40      | Palabra reservada WHERE      |
+| IDENTIFICADOR        | marca                | 2      | 46      | Nombre de tabla o campo      |
+| IGUAL                | =                    | 2      | 52      | Operador de igualdad         |
+| STRING_SIMPLE        | 'x'                  | 2      | 54      | Token reconocido por lexer   |
+| INSERTAR             | insertar             | 3      | 1       | Token reconocido por lexer   |
+| EN                   | en                   | 3      | 10      | Token reconocido por lexer   |
+| IDENTIFICADOR        | usuarios             | 3      | 13      | Nombre de tabla o campo      |
+| PARIZQ               | (                    | 3      | 22      | Token reconocido por lexer   |
+| IDENTIFICADOR        | id                   | 3      | 23      | Nombre de tabla o campo      |
+| COMA                 | ,                    | 3      | 25      | Separador de lista           |
+| IDENTIFICADOR        | apodo                | 3      | 27      | Nombre de tabla o campo      |
+| PARDER               | )                    | 3      | 32      | Token reconocido por lexer   |
+| VALORES              | valores              | 3      | 34      | Token reconocido por lexer   |
+| PARIZQ               | (                    | 3      | 42      | Token reconocido por lexer   |
+| NUMERO               | 1                    | 3      | 43      | Literal numerico             |
+| COMA                 | ,                    | 3      | 44      | Separador de lista           |
+| STRING_SIMPLE        | 'z'                  | 3      | 46      | Token reconocido por lexer   |
+| PARDER               | )                    | 3      | 49      | Token reconocido por lexer   |
++----------------------+----------------------+--------+---------+------------------------------+
+Resultado del analisis sintactico:
+Análisis sintáctico exitoso.
+Arbol sintactico personalizado:
+PROGRAMA
+├── CONSULTA
+│   └── SELECCION
+│       ├── CAMPOS
+│       │   ├── CAMPO
+│       │   │   └── telefono
+│       │   └── CAMPO
+│       │       └── nombre
+│       ├── TABLA
+│       │   └── usuarios
+│       └── DONDE
+│           └── CONDICION
+│               └── CONDICION
+│                   ├── CAMPO
+│                   │   └── correo
+│                   ├── OPERADOR
+│                   │   └── =
+│                   └── VALOR
+│                       └── 'a'
+├── ACTUALIZACION
+│   ├── TABLA
+│   │   └── productos
+│   ├── ASIGNACIONES
+│   │   └── ASIGNACION
+│   │       ├── stock
+│   │       └── VALOR
+│   │           └── 5
+│   └── DONDE
+│       └── CONDICION
+│           └── CONDICION
+│               ├── CAMPO
+│               │   └── marca
+│               ├── OPERADOR
+│               │   └── =
+│               └── VALOR
+│                   └── 'x'
+└── INSERCION
+    ├── TABLA
+    │   └── usuarios
+    ├── COLUMNAS
+    │   ├── id
+    │   └── apodo
+    └── VALORES_INSERTAR
+        └── LISTA_VALORES
+            ├── VALOR
+            │   └── 1
+            └── VALOR
+                └── 'z'
+
+
+Resultado del analisis semantico:
+Total de errores semanticos encontrados: 5
+  Error semantico 1:
+    Linea: 1
+    Columna: 13
+    Descripcion: ERROR: la columna 'telefono' no existe en la tabla 'usuarios'.
+  Error semantico 2:
+    Linea: 1
+    Columna: 48
+    Descripcion: ERROR: la columna 'correo' no existe en la tabla 'usuarios'.
+  Error semantico 3:
+    Linea: 2
+    Columna: 30
+    Descripcion: ERROR: la columna 'stock' no existe en la tabla 'productos'.
+  Error semantico 4:
+    Linea: 2
+    Columna: 46
+    Descripcion: ERROR: la columna 'marca' no existe en la tabla 'productos'.
+  Error semantico 5:
+    Linea: 3
+    Columna: 27
+    Descripcion: ERROR: la columna 'apodo' no existe en la tabla 'usuarios'.
+No se genero la traduccion: una consulta con errores semanticos no se traduce.

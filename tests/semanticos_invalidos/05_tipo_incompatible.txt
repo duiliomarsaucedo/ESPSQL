@@ -1,0 +1,6 @@
+# Semantico invalido 5: incompatibilidad de tipos
+seleccionar nombre de usuarios donde nombre = 5
+seleccionar nombre de usuarios donde activo = 'si'
+actualizar usuarios asignar nombre = verdadero, edad = 'veinte'
+insertar en productos (id, nombre, precio, categoria) valores (1, 'Mesa', 'caro', nulo)
+seleccionar id de productos donde precio parecido 'a%'

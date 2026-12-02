@@ -1,0 +1,66 @@
+Entrada:
+crear tabla articulos (id entero, nombre texto, precio decimal, nombre texto, id grande)
++----------------------+----------------------+--------+---------+------------------------------+
+| TOKEN                | LEXEMA               | LINEA  | COLUMNA | DESCRIPCION                  |
++----------------------+----------------------+--------+---------+------------------------------+
+| CREAR                | crear                | 1      | 1       | Token reconocido por lexer   |
+| TABLA                | tabla                | 1      | 7       | Token reconocido por lexer   |
+| IDENTIFICADOR        | articulos            | 1      | 13      | Nombre de tabla o campo      |
+| PARIZQ               | (                    | 1      | 23      | Token reconocido por lexer   |
+| IDENTIFICADOR        | id                   | 1      | 24      | Nombre de tabla o campo      |
+| ENTERO               | entero               | 1      | 27      | Token reconocido por lexer   |
+| COMA                 | ,                    | 1      | 33      | Separador de lista           |
+| IDENTIFICADOR        | nombre               | 1      | 35      | Nombre de tabla o campo      |
+| TEXTO                | texto                | 1      | 42      | Token reconocido por lexer   |
+| COMA                 | ,                    | 1      | 47      | Separador de lista           |
+| IDENTIFICADOR        | precio               | 1      | 49      | Nombre de tabla o campo      |
+| DECIMAL              | decimal              | 1      | 56      | Token reconocido por lexer   |
+| COMA                 | ,                    | 1      | 63      | Separador de lista           |
+| IDENTIFICADOR        | nombre               | 1      | 65      | Nombre de tabla o campo      |
+| TEXTO                | texto                | 1      | 72      | Token reconocido por lexer   |
+| COMA                 | ,                    | 1      | 77      | Separador de lista           |
+| IDENTIFICADOR        | id                   | 1      | 79      | Nombre de tabla o campo      |
+| GRANDE               | grande               | 1      | 82      | Token reconocido por lexer   |
+| PARDER               | )                    | 1      | 88      | Token reconocido por lexer   |
++----------------------+----------------------+--------+---------+------------------------------+
+Resultado del analisis sintactico:
+Análisis sintáctico exitoso.
+Arbol sintactico personalizado:
+PROGRAMA
+└── CREACION_TABLA
+    ├── TABLA
+    │   └── articulos
+    └── DEFINICION_COLUMNAS
+        ├── COLUMNA
+        │   ├── id
+        │   └── TIPO_DATO
+        │       └── entero
+        ├── COLUMNA
+        │   ├── nombre
+        │   └── TIPO_DATO
+        │       └── texto
+        ├── COLUMNA
+        │   ├── precio
+        │   └── TIPO_DATO
+        │       └── decimal
+        ├── COLUMNA
+        │   ├── nombre
+        │   └── TIPO_DATO
+        │       └── texto
+        └── COLUMNA
+            ├── id
+            └── TIPO_DATO
+                └── grande
+
+
+Resultado del analisis semantico:
+Total de errores semanticos encontrados: 2
+  Error semantico 1:
+    Linea: 1
+    Columna: 65
+    Descripcion: ERROR: la columna 'nombre' esta duplicada en la definicion de la tabla 'articulos'.
+  Error semantico 2:
+    Linea: 1
+    Columna: 79
+    Descripcion: ERROR: la columna 'id' esta duplicada en la definicion de la tabla 'articulos'.
+No se genero la traduccion: una consulta con errores semanticos no se traduce.

@@ -1,0 +1,18 @@
+Entrada:
+seleccionar ñombre de usuarios
++----------------------+----------------------+--------+---------+------------------------------+
+| TOKEN                | LEXEMA               | LINEA  | COLUMNA | DESCRIPCION                  |
++----------------------+----------------------+--------+---------+------------------------------+
+| SELECCIONAR          | seleccionar          | 1      | 1       | Palabra reservada SELECT     |
+| IDENTIFICADOR        | ombre                | 1      | 14      | Nombre de tabla o campo      |
+| DE                   | de                   | 1      | 20      | Palabra reservada FROM       |
+| IDENTIFICADOR        | usuarios             | 1      | 23      | Nombre de tabla o campo      |
++----------------------+----------------------+--------+---------+------------------------------+
+Tipo de error: Error lexico
+Total de errores lexicos encontrados: 1
+  Error lexico 1:
+    Linea: 1
+    Columna: 13
+    Token encontrado: ñ
+    Token esperado: identificador valido
+    Descripcion del error: error de reconocimiento de token en: 'ñ'

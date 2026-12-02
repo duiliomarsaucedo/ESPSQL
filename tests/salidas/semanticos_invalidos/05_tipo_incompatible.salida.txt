@@ -1,0 +1,174 @@
+Entrada:
+seleccionar nombre de usuarios donde nombre = 5
+seleccionar nombre de usuarios donde activo = 'si'
+actualizar usuarios asignar nombre = verdadero, edad = 'veinte'
+insertar en productos (id, nombre, precio, categoria) valores (1, 'Mesa', 'caro', nulo)
+seleccionar id de productos donde precio parecido 'a%'
++----------------------+----------------------+--------+---------+------------------------------+
+| TOKEN                | LEXEMA               | LINEA  | COLUMNA | DESCRIPCION                  |
++----------------------+----------------------+--------+---------+------------------------------+
+| SELECCIONAR          | seleccionar          | 1      | 1       | Palabra reservada SELECT     |
+| IDENTIFICADOR        | nombre               | 1      | 13      | Nombre de tabla o campo      |
+| DE                   | de                   | 1      | 20      | Palabra reservada FROM       |
+| IDENTIFICADOR        | usuarios             | 1      | 23      | Nombre de tabla o campo      |
+| DONDE                | donde                | 1      | 32      | Palabra reservada WHERE      |
+| IDENTIFICADOR        | nombre               | 1      | 38      | Nombre de tabla o campo      |
+| IGUAL                | =                    | 1      | 45      | Operador de igualdad         |
+| NUMERO               | 5                    | 1      | 47      | Literal numerico             |
+| SELECCIONAR          | seleccionar          | 2      | 1       | Palabra reservada SELECT     |
+| IDENTIFICADOR        | nombre               | 2      | 13      | Nombre de tabla o campo      |
+| DE                   | de                   | 2      | 20      | Palabra reservada FROM       |
+| IDENTIFICADOR        | usuarios             | 2      | 23      | Nombre de tabla o campo      |
+| DONDE                | donde                | 2      | 32      | Palabra reservada WHERE      |
+| IDENTIFICADOR        | activo               | 2      | 38      | Nombre de tabla o campo      |
+| IGUAL                | =                    | 2      | 45      | Operador de igualdad         |
+| STRING_SIMPLE        | 'si'                 | 2      | 47      | Token reconocido por lexer   |
+| ACTUALIZAR           | actualizar           | 3      | 1       | Token reconocido por lexer   |
+| IDENTIFICADOR        | usuarios             | 3      | 12      | Nombre de tabla o campo      |
+| ASIGNAR              | asignar              | 3      | 21      | Token reconocido por lexer   |
+| IDENTIFICADOR        | nombre               | 3      | 29      | Nombre de tabla o campo      |
+| IGUAL                | =                    | 3      | 36      | Operador de igualdad         |
+| VERDADERO            | verdadero            | 3      | 38      | Token reconocido por lexer   |
+| COMA                 | ,                    | 3      | 47      | Separador de lista           |
+| IDENTIFICADOR        | edad                 | 3      | 49      | Nombre de tabla o campo      |
+| IGUAL                | =                    | 3      | 54      | Operador de igualdad         |
+| STRING_SIMPLE        | 'veinte'             | 3      | 56      | Token reconocido por lexer   |
+| INSERTAR             | insertar             | 4      | 1       | Token reconocido por lexer   |
+| EN                   | en                   | 4      | 10      | Token reconocido por lexer   |
+| IDENTIFICADOR        | productos            | 4      | 13      | Nombre de tabla o campo      |
+| PARIZQ               | (                    | 4      | 23      | Token reconocido por lexer   |
+| IDENTIFICADOR        | id                   | 4      | 24      | Nombre de tabla o campo      |
+| COMA                 | ,                    | 4      | 26      | Separador de lista           |
+| IDENTIFICADOR        | nombre               | 4      | 28      | Nombre de tabla o campo      |
+| COMA                 | ,                    | 4      | 34      | Separador de lista           |
+| IDENTIFICADOR        | precio               | 4      | 36      | Nombre de tabla o campo      |
+| COMA                 | ,                    | 4      | 42      | Separador de lista           |
+| IDENTIFICADOR        | categoria            | 4      | 44      | Nombre de tabla o campo      |
+| PARDER               | )                    | 4      | 53      | Token reconocido por lexer   |
+| VALORES              | valores              | 4      | 55      | Token reconocido por lexer   |
+| PARIZQ               | (                    | 4      | 63      | Token reconocido por lexer   |
+| NUMERO               | 1                    | 4      | 64      | Literal numerico             |
+| COMA                 | ,                    | 4      | 65      | Separador de lista           |
+| STRING_SIMPLE        | 'Mesa'               | 4      | 67      | Token reconocido por lexer   |
+| COMA                 | ,                    | 4      | 73      | Separador de lista           |
+| STRING_SIMPLE        | 'caro'               | 4      | 75      | Token reconocido por lexer   |
+| COMA                 | ,                    | 4      | 81      | Separador de lista           |
+| NULO                 | nulo                 | 4      | 83      | Token reconocido por lexer   |
+| PARDER               | )                    | 4      | 87      | Token reconocido por lexer   |
+| SELECCIONAR          | seleccionar          | 5      | 1       | Palabra reservada SELECT     |
+| IDENTIFICADOR        | id                   | 5      | 13      | Nombre de tabla o campo      |
+| DE                   | de                   | 5      | 16      | Palabra reservada FROM       |
+| IDENTIFICADOR        | productos            | 5      | 19      | Nombre de tabla o campo      |
+| DONDE                | donde                | 5      | 29      | Palabra reservada WHERE      |
+| IDENTIFICADOR        | precio               | 5      | 35      | Nombre de tabla o campo      |
+| COMO                 | parecido             | 5      | 42      | Token reconocido por lexer   |
+| STRING_SIMPLE        | 'a%'                 | 5      | 51      | Token reconocido por lexer   |
++----------------------+----------------------+--------+---------+------------------------------+
+Resultado del analisis sintactico:
+Análisis sintáctico exitoso.
+Arbol sintactico personalizado:
+PROGRAMA
+├── CONSULTA
+│   └── SELECCION
+│       ├── CAMPOS
+│       │   └── CAMPO
+│       │       └── nombre
+│       ├── TABLA
+│       │   └── usuarios
+│       └── DONDE
+│           └── CONDICION
+│               └── CONDICION
+│                   ├── CAMPO
+│                   │   └── nombre
+│                   ├── OPERADOR
+│                   │   └── =
+│                   └── VALOR
+│                       └── 5
+├── CONSULTA
+│   └── SELECCION
+│       ├── CAMPOS
+│       │   └── CAMPO
+│       │       └── nombre
+│       ├── TABLA
+│       │   └── usuarios
+│       └── DONDE
+│           └── CONDICION
+│               └── CONDICION
+│                   ├── CAMPO
+│                   │   └── activo
+│                   ├── OPERADOR
+│                   │   └── =
+│                   └── VALOR
+│                       └── 'si'
+├── ACTUALIZACION
+│   ├── TABLA
+│   │   └── usuarios
+│   └── ASIGNACIONES
+│       ├── ASIGNACION
+│       │   ├── nombre
+│       │   └── VALOR
+│       │       └── verdadero
+│       └── ASIGNACION
+│           ├── edad
+│           └── VALOR
+│               └── 'veinte'
+├── INSERCION
+│   ├── TABLA
+│   │   └── productos
+│   ├── COLUMNAS
+│   │   ├── id
+│   │   ├── nombre
+│   │   ├── precio
+│   │   └── categoria
+│   └── VALORES_INSERTAR
+│       └── LISTA_VALORES
+│           ├── VALOR
+│           │   └── 1
+│           ├── VALOR
+│           │   └── 'Mesa'
+│           ├── VALOR
+│           │   └── 'caro'
+│           └── VALOR
+│               └── nulo
+└── CONSULTA
+    └── SELECCION
+        ├── CAMPOS
+        │   └── CAMPO
+        │       └── id
+        ├── TABLA
+        │   └── productos
+        └── DONDE
+            └── CONDICION
+                └── CONDICION_COMO
+                    ├── CAMPO
+                    │   └── precio
+                    └── 'a%'
+
+
+Resultado del analisis semantico:
+Total de errores semanticos encontrados: 6
+  Error semantico 1:
+    Linea: 1
+    Columna: 47
+    Descripcion: ERROR: tipo de dato incompatible en la columna 'nombre' (se esperaba TEXTO).
+  Error semantico 2:
+    Linea: 2
+    Columna: 47
+    Descripcion: ERROR: tipo de dato incompatible en la columna 'activo' (se esperaba BOOLEANO).
+  Error semantico 3:
+    Linea: 3
+    Columna: 38
+    Descripcion: ERROR: tipo de dato incompatible en la columna 'nombre' (se esperaba TEXTO).
+  Error semantico 4:
+    Linea: 3
+    Columna: 56
+    Descripcion: ERROR: tipo de dato incompatible en la columna 'edad' (se esperaba ENTERO).
+  Error semantico 5:
+    Linea: 4
+    Columna: 75
+    Descripcion: ERROR: tipo de dato incompatible en la columna 'precio' (se esperaba DECIMAL).
+  Error semantico 6:
+    Linea: 5
+    Columna: 35
+    Descripcion: ERROR: tipo de dato incompatible en la columna 'precio' (se esperaba TEXTO).
+No se genero la traduccion: una consulta con errores semanticos no se traduce.

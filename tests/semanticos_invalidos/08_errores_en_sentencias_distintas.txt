@@ -1,0 +1,4 @@
+# Semantico invalido 8: un error semantico distinto en cada sentencia (SELECCIONAR, INSERTAR, ACTUALIZAR)
+seleccionar nombre, telefono de usuarios
+insertar en productos valores (1, 'Silla', 49.9)
+actualizar empleados asignar edad = 'treinta' donde id = 1

@@ -1,0 +1,5 @@
+SELECT DISTINCT categoria, AVG(precio)
+FROM productos
+WHERE precio > 10 AND nombre LIKE '%a%' OR categoria IN ('ropa', 'hogar')
+GROUP BY categoria
+HAVING categoria <> 'otros';

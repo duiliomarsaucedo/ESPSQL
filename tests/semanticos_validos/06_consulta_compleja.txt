@@ -1,0 +1,4 @@
+# Semantico valido 6: condiciones anidadas con parentesis, O / Y / NO, rango, lista, patron y orden
+crear tabla pedidos (folio entero clave_primaria, cliente texto no nulo, total decimal, pagado booleano, alta fecha)
+insertar en pedidos valores (1, 'Ana', 250.75, verdadero, '2026-01-10'), (2, 'Luis', 80, falso, nulo)
+seleccionar folio, cliente como comprador, total de pedidos donde (total >= 100 y (pagado = verdadero o cliente parecido 'A%')) o no (folio en (2, 3) y alta es nulo) ordenar por total descendente, cliente ascendente limitar 20

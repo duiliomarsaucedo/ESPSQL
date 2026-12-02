@@ -1,0 +1,132 @@
+Entrada:
+insertar en productos valores (1, 'Silla', 49.9)
+insertar en usuarios (id, nombre) valores (1, 'Ana', 30)
+insertar en productos (id, nombre, precio, categoria) valores (2, 'Mesa', 99, 'hogar'), (3, 'Lampara')
++----------------------+----------------------+--------+---------+------------------------------+
+| TOKEN                | LEXEMA               | LINEA  | COLUMNA | DESCRIPCION                  |
++----------------------+----------------------+--------+---------+------------------------------+
+| INSERTAR             | insertar             | 1      | 1       | Token reconocido por lexer   |
+| EN                   | en                   | 1      | 10      | Token reconocido por lexer   |
+| IDENTIFICADOR        | productos            | 1      | 13      | Nombre de tabla o campo      |
+| VALORES              | valores              | 1      | 23      | Token reconocido por lexer   |
+| PARIZQ               | (                    | 1      | 31      | Token reconocido por lexer   |
+| NUMERO               | 1                    | 1      | 32      | Literal numerico             |
+| COMA                 | ,                    | 1      | 33      | Separador de lista           |
+| STRING_SIMPLE        | 'Silla'              | 1      | 35      | Token reconocido por lexer   |
+| COMA                 | ,                    | 1      | 42      | Separador de lista           |
+| NUMERO               | 49.9                 | 1      | 44      | Literal numerico             |
+| PARDER               | )                    | 1      | 48      | Token reconocido por lexer   |
+| INSERTAR             | insertar             | 2      | 1       | Token reconocido por lexer   |
+| EN                   | en                   | 2      | 10      | Token reconocido por lexer   |
+| IDENTIFICADOR        | usuarios             | 2      | 13      | Nombre de tabla o campo      |
+| PARIZQ               | (                    | 2      | 22      | Token reconocido por lexer   |
+| IDENTIFICADOR        | id                   | 2      | 23      | Nombre de tabla o campo      |
+| COMA                 | ,                    | 2      | 25      | Separador de lista           |
+| IDENTIFICADOR        | nombre               | 2      | 27      | Nombre de tabla o campo      |
+| PARDER               | )                    | 2      | 33      | Token reconocido por lexer   |
+| VALORES              | valores              | 2      | 35      | Token reconocido por lexer   |
+| PARIZQ               | (                    | 2      | 43      | Token reconocido por lexer   |
+| NUMERO               | 1                    | 2      | 44      | Literal numerico             |
+| COMA                 | ,                    | 2      | 45      | Separador de lista           |
+| STRING_SIMPLE        | 'Ana'                | 2      | 47      | Token reconocido por lexer   |
+| COMA                 | ,                    | 2      | 52      | Separador de lista           |
+| NUMERO               | 30                   | 2      | 54      | Literal numerico             |
+| PARDER               | )                    | 2      | 56      | Token reconocido por lexer   |
+| INSERTAR             | insertar             | 3      | 1       | Token reconocido por lexer   |
+| EN                   | en                   | 3      | 10      | Token reconocido por lexer   |
+| IDENTIFICADOR        | productos            | 3      | 13      | Nombre de tabla o campo      |
+| PARIZQ               | (                    | 3      | 23      | Token reconocido por lexer   |
+| IDENTIFICADOR        | id                   | 3      | 24      | Nombre de tabla o campo      |
+| COMA                 | ,                    | 3      | 26      | Separador de lista           |
+| IDENTIFICADOR        | nombre               | 3      | 28      | Nombre de tabla o campo      |
+| COMA                 | ,                    | 3      | 34      | Separador de lista           |
+| IDENTIFICADOR        | precio               | 3      | 36      | Nombre de tabla o campo      |
+| COMA                 | ,                    | 3      | 42      | Separador de lista           |
+| IDENTIFICADOR        | categoria            | 3      | 44      | Nombre de tabla o campo      |
+| PARDER               | )                    | 3      | 53      | Token reconocido por lexer   |
+| VALORES              | valores              | 3      | 55      | Token reconocido por lexer   |
+| PARIZQ               | (                    | 3      | 63      | Token reconocido por lexer   |
+| NUMERO               | 2                    | 3      | 64      | Literal numerico             |
+| COMA                 | ,                    | 3      | 65      | Separador de lista           |
+| STRING_SIMPLE        | 'Mesa'               | 3      | 67      | Token reconocido por lexer   |
+| COMA                 | ,                    | 3      | 73      | Separador de lista           |
+| NUMERO               | 99                   | 3      | 75      | Literal numerico             |
+| COMA                 | ,                    | 3      | 77      | Separador de lista           |
+| STRING_SIMPLE        | 'hogar'              | 3      | 79      | Token reconocido por lexer   |
+| PARDER               | )                    | 3      | 86      | Token reconocido por lexer   |
+| COMA                 | ,                    | 3      | 87      | Separador de lista           |
+| PARIZQ               | (                    | 3      | 89      | Token reconocido por lexer   |
+| NUMERO               | 3                    | 3      | 90      | Literal numerico             |
+| COMA                 | ,                    | 3      | 91      | Separador de lista           |
+| STRING_SIMPLE        | 'Lampara'            | 3      | 93      | Token reconocido por lexer   |
+| PARDER               | )                    | 3      | 102     | Token reconocido por lexer   |
++----------------------+----------------------+--------+---------+------------------------------+
+Resultado del analisis sintactico:
+Análisis sintáctico exitoso.
+Arbol sintactico personalizado:
+PROGRAMA
+├── INSERCION
+│   ├── TABLA
+│   │   └── productos
+│   └── VALORES_INSERTAR
+│       └── LISTA_VALORES
+│           ├── VALOR
+│           │   └── 1
+│           ├── VALOR
+│           │   └── 'Silla'
+│           └── VALOR
+│               └── 49.9
+├── INSERCION
+│   ├── TABLA
+│   │   └── usuarios
+│   ├── COLUMNAS
+│   │   ├── id
+│   │   └── nombre
+│   └── VALORES_INSERTAR
+│       └── LISTA_VALORES
+│           ├── VALOR
+│           │   └── 1
+│           ├── VALOR
+│           │   └── 'Ana'
+│           └── VALOR
+│               └── 30
+└── INSERCION
+    ├── TABLA
+    │   └── productos
+    ├── COLUMNAS
+    │   ├── id
+    │   ├── nombre
+    │   ├── precio
+    │   └── categoria
+    └── VALORES_INSERTAR
+        ├── LISTA_VALORES
+        │   ├── VALOR
+        │   │   └── 2
+        │   ├── VALOR
+        │   │   └── 'Mesa'
+        │   ├── VALOR
+        │   │   └── 99
+        │   └── VALOR
+        │       └── 'hogar'
+        └── LISTA_VALORES
+            ├── VALOR
+            │   └── 3
+            └── VALOR
+                └── 'Lampara'
+
+
+Resultado del analisis semantico:
+Total de errores semanticos encontrados: 3
+  Error semantico 1:
+    Linea: 1
+    Columna: 32
+    Descripcion: ERROR: el numero de valores (3) no coincide con el numero de columnas (4) de la tabla 'productos'.
+  Error semantico 2:
+    Linea: 2
+    Columna: 44
+    Descripcion: ERROR: el numero de valores (3) no coincide con el numero de columnas (2) de la tabla 'usuarios'.
+  Error semantico 3:
+    Linea: 3
+    Columna: 90
+    Descripcion: ERROR: el numero de valores (2) no coincide con el numero de columnas (4) de la tabla 'productos'.
+No se genero la traduccion: una consulta con errores semanticos no se traduce.

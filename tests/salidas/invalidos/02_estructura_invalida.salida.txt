@@ -1,0 +1,25 @@
+Entrada:
+seleccionar de usuarios
++----------------------+----------------------+--------+---------+------------------------------+
+| TOKEN                | LEXEMA               | LINEA  | COLUMNA | DESCRIPCION                  |
++----------------------+----------------------+--------+---------+------------------------------+
+| SELECCIONAR          | seleccionar          | 1      | 1       | Palabra reservada SELECT     |
+| DE                   | de                   | 1      | 13      | Palabra reservada FROM       |
+| IDENTIFICADOR        | usuarios             | 1      | 16      | Nombre de tabla o campo      |
++----------------------+----------------------+--------+---------+------------------------------+
+Resultado del analisis sintactico:
+Error sintactico.
+Total de errores sintacticos encontrados: 2
+  Error sintactico 1:
+    Linea: 1
+    Columna: 13
+    Token encontrado: 'de'
+    Token esperado: distinto, multiplicar, suma, contar, promedio, minimo, maximo, conca, longitud, superior, inferior, redondear, absoluto, identificador
+    Explicacion: entrada extraña 'de' esperando [DISTINTO, '*', SUMA, CONTAR, PROMEDIO, MINIMO, MAXIMO, CONCA, LONGITUD, SUPERIOR, INFERIOR, REDONDEAR, ABSOLUTO, IDENTIFICADOR]
+  Error sintactico 2:
+    Linea: 1
+    Columna: 24
+    Token encontrado: fin de la entrada
+    Token esperado: palabra reservada DE
+    Explicacion: entrada no coincide 'fin del archivo' esperando [DE, COMO_ALIAS, ',']
+No se genero el arbol sintactico: una consulta con errores de sintaxis no tiene arbol valido.

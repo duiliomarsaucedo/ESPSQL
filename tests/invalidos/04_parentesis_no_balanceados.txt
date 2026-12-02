@@ -1,0 +1,2 @@
+# Caso 4: parentesis no balanceados (falta el parentesis de cierre)
+seleccionar nombre de usuarios donde (edad > 18 y activo = verdadero

@@ -1,0 +1,5 @@
+# Semantico invalido 7: varios errores de distinto tipo (extras: NULO en NO NULO, ambigua, doble clave primaria)
+crear tabla lotes (id entero clave_primaria, codigo entero clave_primaria)
+insertar en usuarios (id, nombre, edad) valores (1, nulo, 20)
+seleccionar id, nombre de empleados unir usuarios es edad = edad
+seleccionar suma(nombre) de usuarios

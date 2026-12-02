@@ -1,0 +1,4 @@
+# Semantico invalido 2: tabla duplicada (ya existe en el catalogo semilla y en el programa)
+crear tabla usuarios (id entero)
+crear tabla ventas (id entero)
+crear tabla ventas (codigo entero)

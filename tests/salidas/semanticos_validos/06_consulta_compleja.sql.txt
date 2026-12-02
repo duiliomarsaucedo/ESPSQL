@@ -1,0 +1,14 @@
+CREATE TABLE pedidos (
+    folio INT PRIMARY KEY,
+    cliente VARCHAR(255) NOT NULL,
+    total DECIMAL,
+    pagado BOOLEAN,
+    alta DATE
+);
+INSERT INTO pedidos
+VALUES (1, 'Ana', 250.75, TRUE, '2026-01-10'), (2, 'Luis', 80, FALSE, NULL);
+SELECT folio, cliente AS comprador, total
+FROM pedidos
+WHERE (total >= 100 AND (pagado = TRUE OR cliente LIKE 'A%')) OR NOT (folio IN (2, 3) AND alta IS NULL)
+ORDER BY total DESC, cliente ASC
+LIMIT 20;

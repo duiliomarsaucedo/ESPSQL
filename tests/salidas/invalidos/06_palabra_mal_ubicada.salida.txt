@@ -1,0 +1,24 @@
+Entrada:
+seleccionar nombre donde edad > 18 de usuarios
++----------------------+----------------------+--------+---------+------------------------------+
+| TOKEN                | LEXEMA               | LINEA  | COLUMNA | DESCRIPCION                  |
++----------------------+----------------------+--------+---------+------------------------------+
+| SELECCIONAR          | seleccionar          | 1      | 1       | Palabra reservada SELECT     |
+| IDENTIFICADOR        | nombre               | 1      | 13      | Nombre de tabla o campo      |
+| DONDE                | donde                | 1      | 20      | Palabra reservada WHERE      |
+| IDENTIFICADOR        | edad                 | 1      | 26      | Nombre de tabla o campo      |
+| MAYOR                | >                    | 1      | 31      | Operador mayor que           |
+| NUMERO               | 18                   | 1      | 33      | Literal numerico             |
+| DE                   | de                   | 1      | 36      | Palabra reservada FROM       |
+| IDENTIFICADOR        | usuarios             | 1      | 39      | Nombre de tabla o campo      |
++----------------------+----------------------+--------+---------+------------------------------+
+Resultado del analisis sintactico:
+Error sintactico.
+Total de errores sintacticos encontrados: 1
+  Error sintactico 1:
+    Linea: 1
+    Columna: 20
+    Token encontrado: 'donde'
+    Token esperado: palabra reservada DE
+    Explicacion: entrada no coincide 'donde' esperando [DE, COMO_ALIAS, ',']
+No se genero el arbol sintactico: una consulta con errores de sintaxis no tiene arbol valido.

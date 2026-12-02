@@ -1,0 +1,6 @@
+# Semantico invalido 1: tabla inexistente (se reportan todas; las columnas derivadas no generan falsos positivos)
+seleccionar nombre de clientes donde edad > 3
+insertar en pedidos valores (1, 2)
+actualizar facturas asignar total = 5
+eliminar de ventas donde id = 1
+mostrar tabla proveedores

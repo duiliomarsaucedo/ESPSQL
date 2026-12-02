@@ -1,0 +1,97 @@
+Entrada:
+insertar en usuarios valores (10, 'Marta', 31, verdadero)
+seleccionar salario como s, categoria de empleados unir_interno productos es salario = precio donde no categoria es nulo
++----------------------+----------------------+--------+---------+------------------------------+
+| TOKEN                | LEXEMA               | LINEA  | COLUMNA | DESCRIPCION                  |
++----------------------+----------------------+--------+---------+------------------------------+
+| INSERTAR             | insertar             | 1      | 1       | Token reconocido por lexer   |
+| EN                   | en                   | 1      | 10      | Token reconocido por lexer   |
+| IDENTIFICADOR        | usuarios             | 1      | 13      | Nombre de tabla o campo      |
+| VALORES              | valores              | 1      | 22      | Token reconocido por lexer   |
+| PARIZQ               | (                    | 1      | 30      | Token reconocido por lexer   |
+| NUMERO               | 10                   | 1      | 31      | Literal numerico             |
+| COMA                 | ,                    | 1      | 33      | Separador de lista           |
+| STRING_SIMPLE        | 'Marta'              | 1      | 35      | Token reconocido por lexer   |
+| COMA                 | ,                    | 1      | 42      | Separador de lista           |
+| NUMERO               | 31                   | 1      | 44      | Literal numerico             |
+| COMA                 | ,                    | 1      | 46      | Separador de lista           |
+| VERDADERO            | verdadero            | 1      | 48      | Token reconocido por lexer   |
+| PARDER               | )                    | 1      | 57      | Token reconocido por lexer   |
+| SELECCIONAR          | seleccionar          | 2      | 1       | Palabra reservada SELECT     |
+| IDENTIFICADOR        | salario              | 2      | 13      | Nombre de tabla o campo      |
+| COMO_ALIAS           | como                 | 2      | 21      | Token reconocido por lexer   |
+| IDENTIFICADOR        | s                    | 2      | 26      | Nombre de tabla o campo      |
+| COMA                 | ,                    | 2      | 27      | Separador de lista           |
+| IDENTIFICADOR        | categoria            | 2      | 29      | Nombre de tabla o campo      |
+| DE                   | de                   | 2      | 39      | Palabra reservada FROM       |
+| IDENTIFICADOR        | empleados            | 2      | 42      | Nombre de tabla o campo      |
+| UNIR_INTERNO         | unir_interno         | 2      | 52      | Token reconocido por lexer   |
+| IDENTIFICADOR        | productos            | 2      | 65      | Nombre de tabla o campo      |
+| ES                   | es                   | 2      | 75      | Token reconocido por lexer   |
+| IDENTIFICADOR        | salario              | 2      | 78      | Nombre de tabla o campo      |
+| IGUAL                | =                    | 2      | 86      | Operador de igualdad         |
+| IDENTIFICADOR        | precio               | 2      | 88      | Nombre de tabla o campo      |
+| DONDE                | donde                | 2      | 95      | Palabra reservada WHERE      |
+| NO                   | no                   | 2      | 101     | Token reconocido por lexer   |
+| IDENTIFICADOR        | categoria            | 2      | 104     | Nombre de tabla o campo      |
+| ES                   | es                   | 2      | 114     | Token reconocido por lexer   |
+| NULO                 | nulo                 | 2      | 117     | Token reconocido por lexer   |
++----------------------+----------------------+--------+---------+------------------------------+
+Resultado del analisis sintactico:
+Análisis sintáctico exitoso.
+Arbol sintactico personalizado:
+PROGRAMA
+├── INSERCION
+│   ├── TABLA
+│   │   └── usuarios
+│   └── VALORES_INSERTAR
+│       └── LISTA_VALORES
+│           ├── VALOR
+│           │   └── 10
+│           ├── VALOR
+│           │   └── 'Marta'
+│           ├── VALOR
+│           │   └── 31
+│           └── VALOR
+│               └── verdadero
+└── CONSULTA
+    └── SELECCION
+        ├── CAMPOS
+        │   ├── CAMPO
+        │   │   ├── salario
+        │   │   └── ALIAS
+        │   │       └── s
+        │   └── CAMPO
+        │       └── categoria
+        ├── TABLA
+        │   └── empleados
+        ├── UNION
+        │   ├── UNIR_INTERNO
+        │   ├── TABLA
+        │   │   └── productos
+        │   └── CONDICION_JOIN
+        │       ├── salario
+        │       ├── =
+        │       └── precio
+        └── DONDE
+            └── CONDICION
+                └── NO
+                    └── CONDICION_ES_NULO
+                        ├── CAMPO
+                        │   └── categoria
+                        └── NULO
+
+
+Resultado del analisis semantico:
+Analisis semantico exitoso.
+Tabla de simbolos:
+  - usuarios (id:ENTERO, nombre:TEXTO, edad:ENTERO, activo:BOOLEANO)
+  - productos (id:ENTERO, nombre:TEXTO, precio:DECIMAL, categoria:TEXTO)
+  - empleados (id:ENTERO, nombre:TEXTO, edad:ENTERO, salario:DECIMAL, ingreso:FECHA)
+SQL estandar traducido:
+INSERT INTO usuarios
+VALUES (10, 'Marta', 31, TRUE);
+SELECT salario AS s, categoria
+FROM empleados
+INNER JOIN productos ON salario = precio
+WHERE NOT categoria IS NULL;

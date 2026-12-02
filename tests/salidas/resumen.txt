@@ -1,0 +1,26 @@
+[OK]    validos/01_simple_select -> traducido
+[OK]    validos/02_select_lista -> traducido
+[OK]    validos/03_select_where_numero -> traducido
+[OK]    invalidos/01_token_no_reconocido -> 1 error(es) en fase LEXICO
+[OK]    invalidos/02_estructura_invalida -> 2 error(es) en fase SINTACTICO
+[OK]    invalidos/03_simbolo_incorrecto -> 1 error(es) en fase LEXICO
+[OK]    invalidos/04_parentesis_no_balanceados -> 1 error(es) en fase SINTACTICO
+[OK]    invalidos/05_falta_separador -> 1 error(es) en fase SINTACTICO
+[OK]    invalidos/06_palabra_mal_ubicada -> 1 error(es) en fase SINTACTICO
+[OK]    semanticos_validos/01_catalogo_dinamico -> traducido
+[OK]    semanticos_validos/02_consulta_catalogo_semilla -> traducido
+[OK]    semanticos_validos/03_insertar_y_join -> traducido
+[OK]    semanticos_validos/04_ciclo_vida_completo -> traducido
+[OK]    semanticos_validos/05_entre_en_como -> traducido
+[OK]    semanticos_validos/06_consulta_compleja -> traducido
+[OK]    semanticos_invalidos/01_tabla_inexistente -> 5 error(es) en fase SEMANTICO
+[OK]    semanticos_invalidos/02_tabla_duplicada -> 2 error(es) en fase SEMANTICO
+[OK]    semanticos_invalidos/03_columna_inexistente -> 5 error(es) en fase SEMANTICO
+[OK]    semanticos_invalidos/04_columna_duplicada -> 2 error(es) en fase SEMANTICO
+[OK]    semanticos_invalidos/05_tipo_incompatible -> 6 error(es) en fase SEMANTICO
+[OK]    semanticos_invalidos/06_numero_valores -> 3 error(es) en fase SEMANTICO
+[OK]    semanticos_invalidos/07_errores_multiples -> 7 error(es) en fase SEMANTICO
+[OK]    semanticos_invalidos/08_errores_en_sentencias_distintas -> 3 error(es) en fase SEMANTICO
+[OK]    semanticos_invalidos/09_insertar_dos_errores -> 2 error(es) en fase SEMANTICO
+
+Pruebas aprobadas: 24 de 24

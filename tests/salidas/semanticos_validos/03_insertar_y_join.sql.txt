@@ -1,0 +1,6 @@
+INSERT INTO usuarios
+VALUES (10, 'Marta', 31, TRUE);
+SELECT salario AS s, categoria
+FROM empleados
+INNER JOIN productos ON salario = precio
+WHERE NOT categoria IS NULL;

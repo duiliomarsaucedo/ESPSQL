@@ -1,0 +1,151 @@
+Entrada:
+crear tabla lotes (id entero clave_primaria, codigo entero clave_primaria)
+insertar en usuarios (id, nombre, edad) valores (1, nulo, 20)
+seleccionar id, nombre de empleados unir usuarios es edad = edad
+seleccionar suma(nombre) de usuarios
++----------------------+----------------------+--------+---------+------------------------------+
+| TOKEN                | LEXEMA               | LINEA  | COLUMNA | DESCRIPCION                  |
++----------------------+----------------------+--------+---------+------------------------------+
+| CREAR                | crear                | 1      | 1       | Token reconocido por lexer   |
+| TABLA                | tabla                | 1      | 7       | Token reconocido por lexer   |
+| IDENTIFICADOR        | lotes                | 1      | 13      | Nombre de tabla o campo      |
+| PARIZQ               | (                    | 1      | 19      | Token reconocido por lexer   |
+| IDENTIFICADOR        | id                   | 1      | 20      | Nombre de tabla o campo      |
+| ENTERO               | entero               | 1      | 23      | Token reconocido por lexer   |
+| CLAVE_PRIMARIA       | clave_primaria       | 1      | 30      | Token reconocido por lexer   |
+| COMA                 | ,                    | 1      | 44      | Separador de lista           |
+| IDENTIFICADOR        | codigo               | 1      | 46      | Nombre de tabla o campo      |
+| ENTERO               | entero               | 1      | 53      | Token reconocido por lexer   |
+| CLAVE_PRIMARIA       | clave_primaria       | 1      | 60      | Token reconocido por lexer   |
+| PARDER               | )                    | 1      | 74      | Token reconocido por lexer   |
+| INSERTAR             | insertar             | 2      | 1       | Token reconocido por lexer   |
+| EN                   | en                   | 2      | 10      | Token reconocido por lexer   |
+| IDENTIFICADOR        | usuarios             | 2      | 13      | Nombre de tabla o campo      |
+| PARIZQ               | (                    | 2      | 22      | Token reconocido por lexer   |
+| IDENTIFICADOR        | id                   | 2      | 23      | Nombre de tabla o campo      |
+| COMA                 | ,                    | 2      | 25      | Separador de lista           |
+| IDENTIFICADOR        | nombre               | 2      | 27      | Nombre de tabla o campo      |
+| COMA                 | ,                    | 2      | 33      | Separador de lista           |
+| IDENTIFICADOR        | edad                 | 2      | 35      | Nombre de tabla o campo      |
+| PARDER               | )                    | 2      | 39      | Token reconocido por lexer   |
+| VALORES              | valores              | 2      | 41      | Token reconocido por lexer   |
+| PARIZQ               | (                    | 2      | 49      | Token reconocido por lexer   |
+| NUMERO               | 1                    | 2      | 50      | Literal numerico             |
+| COMA                 | ,                    | 2      | 51      | Separador de lista           |
+| NULO                 | nulo                 | 2      | 53      | Token reconocido por lexer   |
+| COMA                 | ,                    | 2      | 57      | Separador de lista           |
+| NUMERO               | 20                   | 2      | 59      | Literal numerico             |
+| PARDER               | )                    | 2      | 61      | Token reconocido por lexer   |
+| SELECCIONAR          | seleccionar          | 3      | 1       | Palabra reservada SELECT     |
+| IDENTIFICADOR        | id                   | 3      | 13      | Nombre de tabla o campo      |
+| COMA                 | ,                    | 3      | 15      | Separador de lista           |
+| IDENTIFICADOR        | nombre               | 3      | 17      | Nombre de tabla o campo      |
+| DE                   | de                   | 3      | 24      | Palabra reservada FROM       |
+| IDENTIFICADOR        | empleados            | 3      | 27      | Nombre de tabla o campo      |
+| UNIR                 | unir                 | 3      | 37      | Token reconocido por lexer   |
+| IDENTIFICADOR        | usuarios             | 3      | 42      | Nombre de tabla o campo      |
+| ES                   | es                   | 3      | 51      | Token reconocido por lexer   |
+| IDENTIFICADOR        | edad                 | 3      | 54      | Nombre de tabla o campo      |
+| IGUAL                | =                    | 3      | 59      | Operador de igualdad         |
+| IDENTIFICADOR        | edad                 | 3      | 61      | Nombre de tabla o campo      |
+| SELECCIONAR          | seleccionar          | 4      | 1       | Palabra reservada SELECT     |
+| SUMA                 | suma                 | 4      | 13      | Token reconocido por lexer   |
+| PARIZQ               | (                    | 4      | 17      | Token reconocido por lexer   |
+| IDENTIFICADOR        | nombre               | 4      | 18      | Nombre de tabla o campo      |
+| PARDER               | )                    | 4      | 24      | Token reconocido por lexer   |
+| DE                   | de                   | 4      | 26      | Palabra reservada FROM       |
+| IDENTIFICADOR        | usuarios             | 4      | 29      | Nombre de tabla o campo      |
++----------------------+----------------------+--------+---------+------------------------------+
+Resultado del analisis sintactico:
+Análisis sintáctico exitoso.
+Arbol sintactico personalizado:
+PROGRAMA
+├── CREACION_TABLA
+│   ├── TABLA
+│   │   └── lotes
+│   └── DEFINICION_COLUMNAS
+│       ├── COLUMNA
+│       │   ├── id
+│       │   ├── TIPO_DATO
+│       │   │   └── entero
+│       │   └── RESTRICCION
+│       │       └── CLAVE_PRIMARIA
+│       └── COLUMNA
+│           ├── codigo
+│           ├── TIPO_DATO
+│           │   └── entero
+│           └── RESTRICCION
+│               └── CLAVE_PRIMARIA
+├── INSERCION
+│   ├── TABLA
+│   │   └── usuarios
+│   ├── COLUMNAS
+│   │   ├── id
+│   │   ├── nombre
+│   │   └── edad
+│   └── VALORES_INSERTAR
+│       └── LISTA_VALORES
+│           ├── VALOR
+│           │   └── 1
+│           ├── VALOR
+│           │   └── nulo
+│           └── VALOR
+│               └── 20
+├── CONSULTA
+│   └── SELECCION
+│       ├── CAMPOS
+│       │   ├── CAMPO
+│       │   │   └── id
+│       │   └── CAMPO
+│       │       └── nombre
+│       ├── TABLA
+│       │   └── empleados
+│       └── UNION
+│           ├── UNIR
+│           ├── TABLA
+│           │   └── usuarios
+│           └── CONDICION_JOIN
+│               ├── edad
+│               ├── =
+│               └── edad
+└── CONSULTA
+    └── SELECCION
+        ├── CAMPOS
+        │   └── FUNCION_AGREGACION
+        │       ├── SUMA
+        │       └── nombre
+        └── TABLA
+            └── usuarios
+
+
+Resultado del analisis semantico:
+Total de errores semanticos encontrados: 7
+  Error semantico 1:
+    Linea: 1
+    Columna: 13
+    Descripcion: ERROR: la tabla 'lotes' define mas de una clave primaria.
+  Error semantico 2:
+    Linea: 2
+    Columna: 53
+    Descripcion: ERROR: la columna 'nombre' no admite valores nulos.
+  Error semantico 3:
+    Linea: 3
+    Columna: 54
+    Descripcion: ERROR: la columna 'edad' es ambigua (existe en las tablas 'empleados', 'usuarios').
+  Error semantico 4:
+    Linea: 3
+    Columna: 61
+    Descripcion: ERROR: la columna 'edad' es ambigua (existe en las tablas 'empleados', 'usuarios').
+  Error semantico 5:
+    Linea: 3
+    Columna: 13
+    Descripcion: ERROR: la columna 'id' es ambigua (existe en las tablas 'empleados', 'usuarios').
+  Error semantico 6:
+    Linea: 3
+    Columna: 17
+    Descripcion: ERROR: la columna 'nombre' es ambigua (existe en las tablas 'empleados', 'usuarios').
+  Error semantico 7:
+    Linea: 4
+    Columna: 18
+    Descripcion: ERROR: tipo de dato incompatible en la columna 'nombre' (se esperaba un tipo numerico).
+No se genero la traduccion: una consulta con errores semanticos no se traduce.

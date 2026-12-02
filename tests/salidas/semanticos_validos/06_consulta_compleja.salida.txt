@@ -1,0 +1,255 @@
+Entrada:
+crear tabla pedidos (folio entero clave_primaria, cliente texto no nulo, total decimal, pagado booleano, alta fecha)
+insertar en pedidos valores (1, 'Ana', 250.75, verdadero, '2026-01-10'), (2, 'Luis', 80, falso, nulo)
+seleccionar folio, cliente como comprador, total de pedidos donde (total >= 100 y (pagado = verdadero o cliente parecido 'A%')) o no (folio en (2, 3) y alta es nulo) ordenar por total descendente, cliente ascendente limitar 20
++----------------------+----------------------+--------+---------+------------------------------+
+| TOKEN                | LEXEMA               | LINEA  | COLUMNA | DESCRIPCION                  |
++----------------------+----------------------+--------+---------+------------------------------+
+| CREAR                | crear                | 1      | 1       | Token reconocido por lexer   |
+| TABLA                | tabla                | 1      | 7       | Token reconocido por lexer   |
+| IDENTIFICADOR        | pedidos              | 1      | 13      | Nombre de tabla o campo      |
+| PARIZQ               | (                    | 1      | 21      | Token reconocido por lexer   |
+| IDENTIFICADOR        | folio                | 1      | 22      | Nombre de tabla o campo      |
+| ENTERO               | entero               | 1      | 28      | Token reconocido por lexer   |
+| CLAVE_PRIMARIA       | clave_primaria       | 1      | 35      | Token reconocido por lexer   |
+| COMA                 | ,                    | 1      | 49      | Separador de lista           |
+| IDENTIFICADOR        | cliente              | 1      | 51      | Nombre de tabla o campo      |
+| TEXTO                | texto                | 1      | 59      | Token reconocido por lexer   |
+| NO                   | no                   | 1      | 65      | Token reconocido por lexer   |
+| NULO                 | nulo                 | 1      | 68      | Token reconocido por lexer   |
+| COMA                 | ,                    | 1      | 72      | Separador de lista           |
+| IDENTIFICADOR        | total                | 1      | 74      | Nombre de tabla o campo      |
+| DECIMAL              | decimal              | 1      | 80      | Token reconocido por lexer   |
+| COMA                 | ,                    | 1      | 87      | Separador de lista           |
+| IDENTIFICADOR        | pagado               | 1      | 89      | Nombre de tabla o campo      |
+| BOOLEANO             | booleano             | 1      | 96      | Token reconocido por lexer   |
+| COMA                 | ,                    | 1      | 104     | Separador de lista           |
+| IDENTIFICADOR        | alta                 | 1      | 106     | Nombre de tabla o campo      |
+| FECHA                | fecha                | 1      | 111     | Token reconocido por lexer   |
+| PARDER               | )                    | 1      | 116     | Token reconocido por lexer   |
+| INSERTAR             | insertar             | 2      | 1       | Token reconocido por lexer   |
+| EN                   | en                   | 2      | 10      | Token reconocido por lexer   |
+| IDENTIFICADOR        | pedidos              | 2      | 13      | Nombre de tabla o campo      |
+| VALORES              | valores              | 2      | 21      | Token reconocido por lexer   |
+| PARIZQ               | (                    | 2      | 29      | Token reconocido por lexer   |
+| NUMERO               | 1                    | 2      | 30      | Literal numerico             |
+| COMA                 | ,                    | 2      | 31      | Separador de lista           |
+| STRING_SIMPLE        | 'Ana'                | 2      | 33      | Token reconocido por lexer   |
+| COMA                 | ,                    | 2      | 38      | Separador de lista           |
+| NUMERO               | 250.75               | 2      | 40      | Literal numerico             |
+| COMA                 | ,                    | 2      | 46      | Separador de lista           |
+| VERDADERO            | verdadero            | 2      | 48      | Token reconocido por lexer   |
+| COMA                 | ,                    | 2      | 57      | Separador de lista           |
+| STRING_SIMPLE        | '2026-01-10'         | 2      | 59      | Token reconocido por lexer   |
+| PARDER               | )                    | 2      | 71      | Token reconocido por lexer   |
+| COMA                 | ,                    | 2      | 72      | Separador de lista           |
+| PARIZQ               | (                    | 2      | 74      | Token reconocido por lexer   |
+| NUMERO               | 2                    | 2      | 75      | Literal numerico             |
+| COMA                 | ,                    | 2      | 76      | Separador de lista           |
+| STRING_SIMPLE        | 'Luis'               | 2      | 78      | Token reconocido por lexer   |
+| COMA                 | ,                    | 2      | 84      | Separador de lista           |
+| NUMERO               | 80                   | 2      | 86      | Literal numerico             |
+| COMA                 | ,                    | 2      | 88      | Separador de lista           |
+| FALSO                | falso                | 2      | 90      | Token reconocido por lexer   |
+| COMA                 | ,                    | 2      | 95      | Separador de lista           |
+| NULO                 | nulo                 | 2      | 97      | Token reconocido por lexer   |
+| PARDER               | )                    | 2      | 101     | Token reconocido por lexer   |
+| SELECCIONAR          | seleccionar          | 3      | 1       | Palabra reservada SELECT     |
+| IDENTIFICADOR        | folio                | 3      | 13      | Nombre de tabla o campo      |
+| COMA                 | ,                    | 3      | 18      | Separador de lista           |
+| IDENTIFICADOR        | cliente              | 3      | 20      | Nombre de tabla o campo      |
+| COMO_ALIAS           | como                 | 3      | 28      | Token reconocido por lexer   |
+| IDENTIFICADOR        | comprador            | 3      | 33      | Nombre de tabla o campo      |
+| COMA                 | ,                    | 3      | 42      | Separador de lista           |
+| IDENTIFICADOR        | total                | 3      | 44      | Nombre de tabla o campo      |
+| DE                   | de                   | 3      | 50      | Palabra reservada FROM       |
+| IDENTIFICADOR        | pedidos              | 3      | 53      | Nombre de tabla o campo      |
+| DONDE                | donde                | 3      | 61      | Palabra reservada WHERE      |
+| PARIZQ               | (                    | 3      | 67      | Token reconocido por lexer   |
+| IDENTIFICADOR        | total                | 3      | 68      | Nombre de tabla o campo      |
+| MAYORIGUAL           | >=                   | 3      | 74      | Token reconocido por lexer   |
+| NUMERO               | 100                  | 3      | 77      | Literal numerico             |
+| Y                    | y                    | 3      | 81      | Token reconocido por lexer   |
+| PARIZQ               | (                    | 3      | 83      | Token reconocido por lexer   |
+| IDENTIFICADOR        | pagado               | 3      | 84      | Nombre de tabla o campo      |
+| IGUAL                | =                    | 3      | 91      | Operador de igualdad         |
+| VERDADERO            | verdadero            | 3      | 93      | Token reconocido por lexer   |
+| O                    | o                    | 3      | 103     | Token reconocido por lexer   |
+| IDENTIFICADOR        | cliente              | 3      | 105     | Nombre de tabla o campo      |
+| COMO                 | parecido             | 3      | 113     | Token reconocido por lexer   |
+| STRING_SIMPLE        | 'A%'                 | 3      | 122     | Token reconocido por lexer   |
+| PARDER               | )                    | 3      | 126     | Token reconocido por lexer   |
+| PARDER               | )                    | 3      | 127     | Token reconocido por lexer   |
+| O                    | o                    | 3      | 129     | Token reconocido por lexer   |
+| NO                   | no                   | 3      | 131     | Token reconocido por lexer   |
+| PARIZQ               | (                    | 3      | 134     | Token reconocido por lexer   |
+| IDENTIFICADOR        | folio                | 3      | 135     | Nombre de tabla o campo      |
+| EN                   | en                   | 3      | 141     | Token reconocido por lexer   |
+| PARIZQ               | (                    | 3      | 144     | Token reconocido por lexer   |
+| NUMERO               | 2                    | 3      | 145     | Literal numerico             |
+| COMA                 | ,                    | 3      | 146     | Separador de lista           |
+| NUMERO               | 3                    | 3      | 148     | Literal numerico             |
+| PARDER               | )                    | 3      | 149     | Token reconocido por lexer   |
+| Y                    | y                    | 3      | 151     | Token reconocido por lexer   |
+| IDENTIFICADOR        | alta                 | 3      | 153     | Nombre de tabla o campo      |
+| ES                   | es                   | 3      | 158     | Token reconocido por lexer   |
+| NULO                 | nulo                 | 3      | 161     | Token reconocido por lexer   |
+| PARDER               | )                    | 3      | 165     | Token reconocido por lexer   |
+| ORDENAR              | ordenar              | 3      | 167     | Token reconocido por lexer   |
+| POR                  | por                  | 3      | 175     | Token reconocido por lexer   |
+| IDENTIFICADOR        | total                | 3      | 179     | Nombre de tabla o campo      |
+| DESCENDENTE          | descendente          | 3      | 185     | Token reconocido por lexer   |
+| COMA                 | ,                    | 3      | 196     | Separador de lista           |
+| IDENTIFICADOR        | cliente              | 3      | 198     | Nombre de tabla o campo      |
+| ASCENDENTE           | ascendente           | 3      | 206     | Token reconocido por lexer   |
+| LIMITAR              | limitar              | 3      | 217     | Token reconocido por lexer   |
+| NUMERO               | 20                   | 3      | 225     | Literal numerico             |
++----------------------+----------------------+--------+---------+------------------------------+
+Resultado del analisis sintactico:
+Análisis sintáctico exitoso.
+Arbol sintactico personalizado:
+PROGRAMA
+├── CREACION_TABLA
+│   ├── TABLA
+│   │   └── pedidos
+│   └── DEFINICION_COLUMNAS
+│       ├── COLUMNA
+│       │   ├── folio
+│       │   ├── TIPO_DATO
+│       │   │   └── entero
+│       │   └── RESTRICCION
+│       │       └── CLAVE_PRIMARIA
+│       ├── COLUMNA
+│       │   ├── cliente
+│       │   ├── TIPO_DATO
+│       │   │   └── texto
+│       │   └── RESTRICCION
+│       │       └── NONULO
+│       ├── COLUMNA
+│       │   ├── total
+│       │   └── TIPO_DATO
+│       │       └── decimal
+│       ├── COLUMNA
+│       │   ├── pagado
+│       │   └── TIPO_DATO
+│       │       └── booleano
+│       └── COLUMNA
+│           ├── alta
+│           └── TIPO_DATO
+│               └── fecha
+├── INSERCION
+│   ├── TABLA
+│   │   └── pedidos
+│   └── VALORES_INSERTAR
+│       ├── LISTA_VALORES
+│       │   ├── VALOR
+│       │   │   └── 1
+│       │   ├── VALOR
+│       │   │   └── 'Ana'
+│       │   ├── VALOR
+│       │   │   └── 250.75
+│       │   ├── VALOR
+│       │   │   └── verdadero
+│       │   └── VALOR
+│       │       └── '2026-01-10'
+│       └── LISTA_VALORES
+│           ├── VALOR
+│           │   └── 2
+│           ├── VALOR
+│           │   └── 'Luis'
+│           ├── VALOR
+│           │   └── 80
+│           ├── VALOR
+│           │   └── falso
+│           └── VALOR
+│               └── nulo
+└── CONSULTA
+    └── SELECCION
+        ├── CAMPOS
+        │   ├── CAMPO
+        │   │   └── folio
+        │   ├── CAMPO
+        │   │   ├── cliente
+        │   │   └── ALIAS
+        │   │       └── comprador
+        │   └── CAMPO
+        │       └── total
+        ├── TABLA
+        │   └── pedidos
+        ├── DONDE
+        │   └── CONDICION
+        │       └── O
+        │           ├── AGRUPACION
+        │           │   └── CONDICION
+        │           │       └── Y
+        │           │           ├── CONDICION
+        │           │           │   ├── CAMPO
+        │           │           │   │   └── total
+        │           │           │   ├── OPERADOR
+        │           │           │   │   └── >=
+        │           │           │   └── VALOR
+        │           │           │       └── 100
+        │           │           └── AGRUPACION
+        │           │               └── CONDICION
+        │           │                   └── O
+        │           │                       ├── CONDICION
+        │           │                       │   ├── CAMPO
+        │           │                       │   │   └── pagado
+        │           │                       │   ├── OPERADOR
+        │           │                       │   │   └── =
+        │           │                       │   └── VALOR
+        │           │                       │       └── verdadero
+        │           │                       └── CONDICION_COMO
+        │           │                           ├── CAMPO
+        │           │                           │   └── cliente
+        │           │                           └── 'A%'
+        │           └── NO
+        │               └── AGRUPACION
+        │                   └── CONDICION
+        │                       └── Y
+        │                           ├── CONDICION_EN
+        │                           │   ├── CAMPO
+        │                           │   │   └── folio
+        │                           │   └── VALORES
+        │                           │       ├── VALOR
+        │                           │       │   └── 2
+        │                           │       └── VALOR
+        │                           │           └── 3
+        │                           └── CONDICION_ES_NULO
+        │                               ├── CAMPO
+        │                               │   └── alta
+        │                               └── NULO
+        ├── ORDENAR
+        │   └── ORDENAMIENTO
+        │       ├── CAMPO_ORDENADO
+        │       │   ├── total
+        │       │   └── DESCENDENTE
+        │       └── CAMPO_ORDENADO
+        │           ├── cliente
+        │           └── ASCENDENTE
+        └── LIMITAR
+            └── 20
+
+
+Resultado del analisis semantico:
+Analisis semantico exitoso.
+Tabla de simbolos:
+  - usuarios (id:ENTERO, nombre:TEXTO, edad:ENTERO, activo:BOOLEANO)
+  - productos (id:ENTERO, nombre:TEXTO, precio:DECIMAL, categoria:TEXTO)
+  - empleados (id:ENTERO, nombre:TEXTO, edad:ENTERO, salario:DECIMAL, ingreso:FECHA)
+  - pedidos (folio:ENTERO, cliente:TEXTO, total:DECIMAL, pagado:BOOLEANO, alta:FECHA)
+SQL estandar traducido:
+CREATE TABLE pedidos (
+    folio INT PRIMARY KEY,
+    cliente VARCHAR(255) NOT NULL,
+    total DECIMAL,
+    pagado BOOLEAN,
+    alta DATE
+);
+INSERT INTO pedidos
+VALUES (1, 'Ana', 250.75, TRUE, '2026-01-10'), (2, 'Luis', 80, FALSE, NULL);
+SELECT folio, cliente AS comprador, total
+FROM pedidos
+WHERE (total >= 100 AND (pagado = TRUE OR cliente LIKE 'A%')) OR NOT (folio IN (2, 3) AND alta IS NULL)
+ORDER BY total DESC, cliente ASC
+LIMIT 20;

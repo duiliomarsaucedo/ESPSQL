@@ -1,0 +1,400 @@
+Entrada:
+crear tabla departamentos (codigo entero clave_primaria, titulo texto no nulo, presupuesto decimal)
+crear tabla personal (id entero clave_primaria, nombre texto no nulo, sueldo decimal, depto entero, ingreso fecha)
+insertar en departamentos valores (1, 'Ventas', 5000.50), (2, 'Soporte', 3000)
+insertar en personal (id, nombre, sueldo, depto, ingreso) valores (1, 'Ana', 1200.5, 1, '2020-01-15'), (2, 'Luis', 900, 2, '2021-06-01')
+actualizar personal asignar sueldo = 1500 donde nombre = 'Ana'
+seleccionar titulo, suma(sueldo) de personal unir_interno departamentos es depto = codigo donde sueldo > 100 y no ingreso es nulo agrupar por titulo tener titulo != 'Archivo' ordenar por titulo descendente limitar 5 saltar 1
+eliminar de personal donde sueldo entre 0 y 100
+mostrar tabla personal
++----------------------+----------------------+--------+---------+------------------------------+
+| TOKEN                | LEXEMA               | LINEA  | COLUMNA | DESCRIPCION                  |
++----------------------+----------------------+--------+---------+------------------------------+
+| CREAR                | crear                | 1      | 1       | Token reconocido por lexer   |
+| TABLA                | tabla                | 1      | 7       | Token reconocido por lexer   |
+| IDENTIFICADOR        | departamentos        | 1      | 13      | Nombre de tabla o campo      |
+| PARIZQ               | (                    | 1      | 27      | Token reconocido por lexer   |
+| IDENTIFICADOR        | codigo               | 1      | 28      | Nombre de tabla o campo      |
+| ENTERO               | entero               | 1      | 35      | Token reconocido por lexer   |
+| CLAVE_PRIMARIA       | clave_primaria       | 1      | 42      | Token reconocido por lexer   |
+| COMA                 | ,                    | 1      | 56      | Separador de lista           |
+| IDENTIFICADOR        | titulo               | 1      | 58      | Nombre de tabla o campo      |
+| TEXTO                | texto                | 1      | 65      | Token reconocido por lexer   |
+| NO                   | no                   | 1      | 71      | Token reconocido por lexer   |
+| NULO                 | nulo                 | 1      | 74      | Token reconocido por lexer   |
+| COMA                 | ,                    | 1      | 78      | Separador de lista           |
+| IDENTIFICADOR        | presupuesto          | 1      | 80      | Nombre de tabla o campo      |
+| DECIMAL              | decimal              | 1      | 92      | Token reconocido por lexer   |
+| PARDER               | )                    | 1      | 99      | Token reconocido por lexer   |
+| CREAR                | crear                | 2      | 1       | Token reconocido por lexer   |
+| TABLA                | tabla                | 2      | 7       | Token reconocido por lexer   |
+| IDENTIFICADOR        | personal             | 2      | 13      | Nombre de tabla o campo      |
+| PARIZQ               | (                    | 2      | 22      | Token reconocido por lexer   |
+| IDENTIFICADOR        | id                   | 2      | 23      | Nombre de tabla o campo      |
+| ENTERO               | entero               | 2      | 26      | Token reconocido por lexer   |
+| CLAVE_PRIMARIA       | clave_primaria       | 2      | 33      | Token reconocido por lexer   |
+| COMA                 | ,                    | 2      | 47      | Separador de lista           |
+| IDENTIFICADOR        | nombre               | 2      | 49      | Nombre de tabla o campo      |
+| TEXTO                | texto                | 2      | 56      | Token reconocido por lexer   |
+| NO                   | no                   | 2      | 62      | Token reconocido por lexer   |
+| NULO                 | nulo                 | 2      | 65      | Token reconocido por lexer   |
+| COMA                 | ,                    | 2      | 69      | Separador de lista           |
+| IDENTIFICADOR        | sueldo               | 2      | 71      | Nombre de tabla o campo      |
+| DECIMAL              | decimal              | 2      | 78      | Token reconocido por lexer   |
+| COMA                 | ,                    | 2      | 85      | Separador de lista           |
+| IDENTIFICADOR        | depto                | 2      | 87      | Nombre de tabla o campo      |
+| ENTERO               | entero               | 2      | 93      | Token reconocido por lexer   |
+| COMA                 | ,                    | 2      | 99      | Separador de lista           |
+| IDENTIFICADOR        | ingreso              | 2      | 101     | Nombre de tabla o campo      |
+| FECHA                | fecha                | 2      | 109     | Token reconocido por lexer   |
+| PARDER               | )                    | 2      | 114     | Token reconocido por lexer   |
+| INSERTAR             | insertar             | 3      | 1       | Token reconocido por lexer   |
+| EN                   | en                   | 3      | 10      | Token reconocido por lexer   |
+| IDENTIFICADOR        | departamentos        | 3      | 13      | Nombre de tabla o campo      |
+| VALORES              | valores              | 3      | 27      | Token reconocido por lexer   |
+| PARIZQ               | (                    | 3      | 35      | Token reconocido por lexer   |
+| NUMERO               | 1                    | 3      | 36      | Literal numerico             |
+| COMA                 | ,                    | 3      | 37      | Separador de lista           |
+| STRING_SIMPLE        | 'Ventas'             | 3      | 39      | Token reconocido por lexer   |
+| COMA                 | ,                    | 3      | 47      | Separador de lista           |
+| NUMERO               | 5000.50              | 3      | 49      | Literal numerico             |
+| PARDER               | )                    | 3      | 56      | Token reconocido por lexer   |
+| COMA                 | ,                    | 3      | 57      | Separador de lista           |
+| PARIZQ               | (                    | 3      | 59      | Token reconocido por lexer   |
+| NUMERO               | 2                    | 3      | 60      | Literal numerico             |
+| COMA                 | ,                    | 3      | 61      | Separador de lista           |
+| STRING_SIMPLE        | 'Soporte'            | 3      | 63      | Token reconocido por lexer   |
+| COMA                 | ,                    | 3      | 72      | Separador de lista           |
+| NUMERO               | 3000                 | 3      | 74      | Literal numerico             |
+| PARDER               | )                    | 3      | 78      | Token reconocido por lexer   |
+| INSERTAR             | insertar             | 4      | 1       | Token reconocido por lexer   |
+| EN                   | en                   | 4      | 10      | Token reconocido por lexer   |
+| IDENTIFICADOR        | personal             | 4      | 13      | Nombre de tabla o campo      |
+| PARIZQ               | (                    | 4      | 22      | Token reconocido por lexer   |
+| IDENTIFICADOR        | id                   | 4      | 23      | Nombre de tabla o campo      |
+| COMA                 | ,                    | 4      | 25      | Separador de lista           |
+| IDENTIFICADOR        | nombre               | 4      | 27      | Nombre de tabla o campo      |
+| COMA                 | ,                    | 4      | 33      | Separador de lista           |
+| IDENTIFICADOR        | sueldo               | 4      | 35      | Nombre de tabla o campo      |
+| COMA                 | ,                    | 4      | 41      | Separador de lista           |
+| IDENTIFICADOR        | depto                | 4      | 43      | Nombre de tabla o campo      |
+| COMA                 | ,                    | 4      | 48      | Separador de lista           |
+| IDENTIFICADOR        | ingreso              | 4      | 50      | Nombre de tabla o campo      |
+| PARDER               | )                    | 4      | 57      | Token reconocido por lexer   |
+| VALORES              | valores              | 4      | 59      | Token reconocido por lexer   |
+| PARIZQ               | (                    | 4      | 67      | Token reconocido por lexer   |
+| NUMERO               | 1                    | 4      | 68      | Literal numerico             |
+| COMA                 | ,                    | 4      | 69      | Separador de lista           |
+| STRING_SIMPLE        | 'Ana'                | 4      | 71      | Token reconocido por lexer   |
+| COMA                 | ,                    | 4      | 76      | Separador de lista           |
+| NUMERO               | 1200.5               | 4      | 78      | Literal numerico             |
+| COMA                 | ,                    | 4      | 84      | Separador de lista           |
+| NUMERO               | 1                    | 4      | 86      | Literal numerico             |
+| COMA                 | ,                    | 4      | 87      | Separador de lista           |
+| STRING_SIMPLE        | '2020-01-15'         | 4      | 89      | Token reconocido por lexer   |
+| PARDER               | )                    | 4      | 101     | Token reconocido por lexer   |
+| COMA                 | ,                    | 4      | 102     | Separador de lista           |
+| PARIZQ               | (                    | 4      | 104     | Token reconocido por lexer   |
+| NUMERO               | 2                    | 4      | 105     | Literal numerico             |
+| COMA                 | ,                    | 4      | 106     | Separador de lista           |
+| STRING_SIMPLE        | 'Luis'               | 4      | 108     | Token reconocido por lexer   |
+| COMA                 | ,                    | 4      | 114     | Separador de lista           |
+| NUMERO               | 900                  | 4      | 116     | Literal numerico             |
+| COMA                 | ,                    | 4      | 119     | Separador de lista           |
+| NUMERO               | 2                    | 4      | 121     | Literal numerico             |
+| COMA                 | ,                    | 4      | 122     | Separador de lista           |
+| STRING_SIMPLE        | '2021-06-01'         | 4      | 124     | Token reconocido por lexer   |
+| PARDER               | )                    | 4      | 136     | Token reconocido por lexer   |
+| ACTUALIZAR           | actualizar           | 5      | 1       | Token reconocido por lexer   |
+| IDENTIFICADOR        | personal             | 5      | 12      | Nombre de tabla o campo      |
+| ASIGNAR              | asignar              | 5      | 21      | Token reconocido por lexer   |
+| IDENTIFICADOR        | sueldo               | 5      | 29      | Nombre de tabla o campo      |
+| IGUAL                | =                    | 5      | 36      | Operador de igualdad         |
+| NUMERO               | 1500                 | 5      | 38      | Literal numerico             |
+| DONDE                | donde                | 5      | 43      | Palabra reservada WHERE      |
+| IDENTIFICADOR        | nombre               | 5      | 49      | Nombre de tabla o campo      |
+| IGUAL                | =                    | 5      | 56      | Operador de igualdad         |
+| STRING_SIMPLE        | 'Ana'                | 5      | 58      | Token reconocido por lexer   |
+| SELECCIONAR          | seleccionar          | 6      | 1       | Palabra reservada SELECT     |
+| IDENTIFICADOR        | titulo               | 6      | 13      | Nombre de tabla o campo      |
+| COMA                 | ,                    | 6      | 19      | Separador de lista           |
+| SUMA                 | suma                 | 6      | 21      | Token reconocido por lexer   |
+| PARIZQ               | (                    | 6      | 25      | Token reconocido por lexer   |
+| IDENTIFICADOR        | sueldo               | 6      | 26      | Nombre de tabla o campo      |
+| PARDER               | )                    | 6      | 32      | Token reconocido por lexer   |
+| DE                   | de                   | 6      | 34      | Palabra reservada FROM       |
+| IDENTIFICADOR        | personal             | 6      | 37      | Nombre de tabla o campo      |
+| UNIR_INTERNO         | unir_interno         | 6      | 46      | Token reconocido por lexer   |
+| IDENTIFICADOR        | departamentos        | 6      | 59      | Nombre de tabla o campo      |
+| ES                   | es                   | 6      | 73      | Token reconocido por lexer   |
+| IDENTIFICADOR        | depto                | 6      | 76      | Nombre de tabla o campo      |
+| IGUAL                | =                    | 6      | 82      | Operador de igualdad         |
+| IDENTIFICADOR        | codigo               | 6      | 84      | Nombre de tabla o campo      |
+| DONDE                | donde                | 6      | 91      | Palabra reservada WHERE      |
+| IDENTIFICADOR        | sueldo               | 6      | 97      | Nombre de tabla o campo      |
+| MAYOR                | >                    | 6      | 104     | Operador mayor que           |
+| NUMERO               | 100                  | 6      | 106     | Literal numerico             |
+| Y                    | y                    | 6      | 110     | Token reconocido por lexer   |
+| NO                   | no                   | 6      | 112     | Token reconocido por lexer   |
+| IDENTIFICADOR        | ingreso              | 6      | 115     | Nombre de tabla o campo      |
+| ES                   | es                   | 6      | 123     | Token reconocido por lexer   |
+| NULO                 | nulo                 | 6      | 126     | Token reconocido por lexer   |
+| AGRUPAR              | agrupar              | 6      | 131     | Token reconocido por lexer   |
+| POR                  | por                  | 6      | 139     | Token reconocido por lexer   |
+| IDENTIFICADOR        | titulo               | 6      | 143     | Nombre de tabla o campo      |
+| TENER                | tener                | 6      | 150     | Token reconocido por lexer   |
+| IDENTIFICADOR        | titulo               | 6      | 156     | Nombre de tabla o campo      |
+| DIFERENTE            | !=                   | 6      | 163     | Token reconocido por lexer   |
+| STRING_SIMPLE        | 'Archivo'            | 6      | 166     | Token reconocido por lexer   |
+| ORDENAR              | ordenar              | 6      | 176     | Token reconocido por lexer   |
+| POR                  | por                  | 6      | 184     | Token reconocido por lexer   |
+| IDENTIFICADOR        | titulo               | 6      | 188     | Nombre de tabla o campo      |
+| DESCENDENTE          | descendente          | 6      | 195     | Token reconocido por lexer   |
+| LIMITAR              | limitar              | 6      | 207     | Token reconocido por lexer   |
+| NUMERO               | 5                    | 6      | 215     | Literal numerico             |
+| SALTAR               | saltar               | 6      | 217     | Token reconocido por lexer   |
+| NUMERO               | 1                    | 6      | 224     | Literal numerico             |
+| ELIMINAR             | eliminar             | 7      | 1       | Token reconocido por lexer   |
+| DE                   | de                   | 7      | 10      | Palabra reservada FROM       |
+| IDENTIFICADOR        | personal             | 7      | 13      | Nombre de tabla o campo      |
+| DONDE                | donde                | 7      | 22      | Palabra reservada WHERE      |
+| IDENTIFICADOR        | sueldo               | 7      | 28      | Nombre de tabla o campo      |
+| ENTRE                | entre                | 7      | 35      | Token reconocido por lexer   |
+| NUMERO               | 0                    | 7      | 41      | Literal numerico             |
+| Y                    | y                    | 7      | 43      | Token reconocido por lexer   |
+| NUMERO               | 100                  | 7      | 45      | Literal numerico             |
+| MOSTRAR              | mostrar              | 8      | 1       | Token reconocido por lexer   |
+| TABLA                | tabla                | 8      | 9       | Token reconocido por lexer   |
+| IDENTIFICADOR        | personal             | 8      | 15      | Nombre de tabla o campo      |
++----------------------+----------------------+--------+---------+------------------------------+
+Resultado del analisis sintactico:
+Análisis sintáctico exitoso.
+Arbol sintactico personalizado:
+PROGRAMA
+├── CREACION_TABLA
+│   ├── TABLA
+│   │   └── departamentos
+│   └── DEFINICION_COLUMNAS
+│       ├── COLUMNA
+│       │   ├── codigo
+│       │   ├── TIPO_DATO
+│       │   │   └── entero
+│       │   └── RESTRICCION
+│       │       └── CLAVE_PRIMARIA
+│       ├── COLUMNA
+│       │   ├── titulo
+│       │   ├── TIPO_DATO
+│       │   │   └── texto
+│       │   └── RESTRICCION
+│       │       └── NONULO
+│       └── COLUMNA
+│           ├── presupuesto
+│           └── TIPO_DATO
+│               └── decimal
+├── CREACION_TABLA
+│   ├── TABLA
+│   │   └── personal
+│   └── DEFINICION_COLUMNAS
+│       ├── COLUMNA
+│       │   ├── id
+│       │   ├── TIPO_DATO
+│       │   │   └── entero
+│       │   └── RESTRICCION
+│       │       └── CLAVE_PRIMARIA
+│       ├── COLUMNA
+│       │   ├── nombre
+│       │   ├── TIPO_DATO
+│       │   │   └── texto
+│       │   └── RESTRICCION
+│       │       └── NONULO
+│       ├── COLUMNA
+│       │   ├── sueldo
+│       │   └── TIPO_DATO
+│       │       └── decimal
+│       ├── COLUMNA
+│       │   ├── depto
+│       │   └── TIPO_DATO
+│       │       └── entero
+│       └── COLUMNA
+│           ├── ingreso
+│           └── TIPO_DATO
+│               └── fecha
+├── INSERCION
+│   ├── TABLA
+│   │   └── departamentos
+│   └── VALORES_INSERTAR
+│       ├── LISTA_VALORES
+│       │   ├── VALOR
+│       │   │   └── 1
+│       │   ├── VALOR
+│       │   │   └── 'Ventas'
+│       │   └── VALOR
+│       │       └── 5000.50
+│       └── LISTA_VALORES
+│           ├── VALOR
+│           │   └── 2
+│           ├── VALOR
+│           │   └── 'Soporte'
+│           └── VALOR
+│               └── 3000
+├── INSERCION
+│   ├── TABLA
+│   │   └── personal
+│   ├── COLUMNAS
+│   │   ├── id
+│   │   ├── nombre
+│   │   ├── sueldo
+│   │   ├── depto
+│   │   └── ingreso
+│   └── VALORES_INSERTAR
+│       ├── LISTA_VALORES
+│       │   ├── VALOR
+│       │   │   └── 1
+│       │   ├── VALOR
+│       │   │   └── 'Ana'
+│       │   ├── VALOR
+│       │   │   └── 1200.5
+│       │   ├── VALOR
+│       │   │   └── 1
+│       │   └── VALOR
+│       │       └── '2020-01-15'
+│       └── LISTA_VALORES
+│           ├── VALOR
+│           │   └── 2
+│           ├── VALOR
+│           │   └── 'Luis'
+│           ├── VALOR
+│           │   └── 900
+│           ├── VALOR
+│           │   └── 2
+│           └── VALOR
+│               └── '2021-06-01'
+├── ACTUALIZACION
+│   ├── TABLA
+│   │   └── personal
+│   ├── ASIGNACIONES
+│   │   └── ASIGNACION
+│   │       ├── sueldo
+│   │       └── VALOR
+│   │           └── 1500
+│   └── DONDE
+│       └── CONDICION
+│           └── CONDICION
+│               ├── CAMPO
+│               │   └── nombre
+│               ├── OPERADOR
+│               │   └── =
+│               └── VALOR
+│                   └── 'Ana'
+├── CONSULTA
+│   └── SELECCION
+│       ├── CAMPOS
+│       │   ├── CAMPO
+│       │   │   └── titulo
+│       │   └── FUNCION_AGREGACION
+│       │       ├── SUMA
+│       │       └── sueldo
+│       ├── TABLA
+│       │   └── personal
+│       ├── UNION
+│       │   ├── UNIR_INTERNO
+│       │   ├── TABLA
+│       │   │   └── departamentos
+│       │   └── CONDICION_JOIN
+│       │       ├── depto
+│       │       ├── =
+│       │       └── codigo
+│       ├── DONDE
+│       │   └── CONDICION
+│       │       └── Y
+│       │           ├── CONDICION
+│       │           │   ├── CAMPO
+│       │           │   │   └── sueldo
+│       │           │   ├── OPERADOR
+│       │           │   │   └── >
+│       │           │   └── VALOR
+│       │           │       └── 100
+│       │           └── NO
+│       │               └── CONDICION_ES_NULO
+│       │                   ├── CAMPO
+│       │                   │   └── ingreso
+│       │                   └── NULO
+│       ├── AGRUPAR
+│       │   ├── AGRUPACION
+│       │   │   └── titulo
+│       │   └── CONDICION
+│       │       └── CONDICION
+│       │           ├── CAMPO
+│       │           │   └── titulo
+│       │           ├── OPERADOR
+│       │           │   └── !=
+│       │           └── VALOR
+│       │               └── 'Archivo'
+│       ├── ORDENAR
+│       │   └── ORDENAMIENTO
+│       │       └── CAMPO_ORDENADO
+│       │           ├── titulo
+│       │           └── DESCENDENTE
+│       └── LIMITAR
+│           ├── 5
+│           └── SALTAR
+│               └── 1
+├── ELIMINACION
+│   ├── TABLA
+│   │   └── personal
+│   └── DONDE
+│       └── CONDICION
+│           └── CONDICION_ENTRE
+│               ├── CAMPO
+│               │   └── sueldo
+│               └── RANGO
+│                   ├── VALOR
+│                   │   └── 0
+│                   └── VALOR
+│                       └── 100
+└── MOSTRAR
+    ├── tabla
+    └── personal
+
+
+Resultado del analisis semantico:
+Analisis semantico exitoso.
+Tabla de simbolos:
+  - usuarios (id:ENTERO, nombre:TEXTO, edad:ENTERO, activo:BOOLEANO)
+  - productos (id:ENTERO, nombre:TEXTO, precio:DECIMAL, categoria:TEXTO)
+  - empleados (id:ENTERO, nombre:TEXTO, edad:ENTERO, salario:DECIMAL, ingreso:FECHA)
+  - departamentos (codigo:ENTERO, titulo:TEXTO, presupuesto:DECIMAL)
+  - personal (id:ENTERO, nombre:TEXTO, sueldo:DECIMAL, depto:ENTERO, ingreso:FECHA)
+SQL estandar traducido:
+CREATE TABLE departamentos (
+    codigo INT PRIMARY KEY,
+    titulo VARCHAR(255) NOT NULL,
+    presupuesto DECIMAL
+);
+CREATE TABLE personal (
+    id INT PRIMARY KEY,
+    nombre VARCHAR(255) NOT NULL,
+    sueldo DECIMAL,
+    depto INT,
+    ingreso DATE
+);
+INSERT INTO departamentos
+VALUES (1, 'Ventas', 5000.50), (2, 'Soporte', 3000);
+INSERT INTO personal (id, nombre, sueldo, depto, ingreso)
+VALUES (1, 'Ana', 1200.5, 1, '2020-01-15'), (2, 'Luis', 900, 2, '2021-06-01');
+UPDATE personal
+SET sueldo = 1500
+WHERE nombre = 'Ana';
+SELECT titulo, SUM(sueldo)
+FROM personal
+INNER JOIN departamentos ON depto = codigo
+WHERE sueldo > 100 AND NOT ingreso IS NULL
+GROUP BY titulo
+HAVING titulo <> 'Archivo'
+ORDER BY titulo DESC
+LIMIT 5 OFFSET 1;
+DELETE FROM personal
+WHERE sueldo BETWEEN 0 AND 100;
+SELECT column_name, data_type, is_nullable
+FROM information_schema.columns
+WHERE table_name = 'personal';

@@ -1,0 +1,32 @@
+CREATE TABLE departamentos (
+    codigo INT PRIMARY KEY,
+    titulo VARCHAR(255) NOT NULL,
+    presupuesto DECIMAL
+);
+CREATE TABLE personal (
+    id INT PRIMARY KEY,
+    nombre VARCHAR(255) NOT NULL,
+    sueldo DECIMAL,
+    depto INT,
+    ingreso DATE
+);
+INSERT INTO departamentos
+VALUES (1, 'Ventas', 5000.50), (2, 'Soporte', 3000);
+INSERT INTO personal (id, nombre, sueldo, depto, ingreso)
+VALUES (1, 'Ana', 1200.5, 1, '2020-01-15'), (2, 'Luis', 900, 2, '2021-06-01');
+UPDATE personal
+SET sueldo = 1500
+WHERE nombre = 'Ana';
+SELECT titulo, SUM(sueldo)
+FROM personal
+INNER JOIN departamentos ON depto = codigo
+WHERE sueldo > 100 AND NOT ingreso IS NULL
+GROUP BY titulo
+HAVING titulo <> 'Archivo'
+ORDER BY titulo DESC
+LIMIT 5 OFFSET 1;
+DELETE FROM personal
+WHERE sueldo BETWEEN 0 AND 100;
+SELECT column_name, data_type, is_nullable
+FROM information_schema.columns
+WHERE table_name = 'personal';

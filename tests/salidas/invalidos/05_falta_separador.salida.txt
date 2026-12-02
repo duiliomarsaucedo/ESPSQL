@@ -1,0 +1,21 @@
+Entrada:
+seleccionar nombre edad de usuarios
++----------------------+----------------------+--------+---------+------------------------------+
+| TOKEN                | LEXEMA               | LINEA  | COLUMNA | DESCRIPCION                  |
++----------------------+----------------------+--------+---------+------------------------------+
+| SELECCIONAR          | seleccionar          | 1      | 1       | Palabra reservada SELECT     |
+| IDENTIFICADOR        | nombre               | 1      | 13      | Nombre de tabla o campo      |
+| IDENTIFICADOR        | edad                 | 1      | 20      | Nombre de tabla o campo      |
+| DE                   | de                   | 1      | 25      | Palabra reservada FROM       |
+| IDENTIFICADOR        | usuarios             | 1      | 28      | Nombre de tabla o campo      |
++----------------------+----------------------+--------+---------+------------------------------+
+Resultado del analisis sintactico:
+Error sintactico.
+Total de errores sintacticos encontrados: 1
+  Error sintactico 1:
+    Linea: 1
+    Columna: 20
+    Token encontrado: 'edad'
+    Token esperado: palabra reservada DE
+    Explicacion: entrada extraña 'edad' esperando DE
+No se genero el arbol sintactico: una consulta con errores de sintaxis no tiene arbol valido.

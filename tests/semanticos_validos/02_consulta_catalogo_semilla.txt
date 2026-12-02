@@ -1,0 +1,2 @@
+# Semantico valido 2: consulta suelta contra la tabla 'productos' del catalogo semilla
+seleccionar distinto categoria, promedio(precio) de productos donde precio > 10 y nombre parecido '%a%' o categoria en ('ropa', 'hogar') agrupar por categoria tener categoria != 'otros'

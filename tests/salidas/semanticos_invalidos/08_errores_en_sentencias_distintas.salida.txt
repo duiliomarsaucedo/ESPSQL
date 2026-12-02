@@ -1,0 +1,93 @@
+Entrada:
+seleccionar nombre, telefono de usuarios
+insertar en productos valores (1, 'Silla', 49.9)
+actualizar empleados asignar edad = 'treinta' donde id = 1
++----------------------+----------------------+--------+---------+------------------------------+
+| TOKEN                | LEXEMA               | LINEA  | COLUMNA | DESCRIPCION                  |
++----------------------+----------------------+--------+---------+------------------------------+
+| SELECCIONAR          | seleccionar          | 1      | 1       | Palabra reservada SELECT     |
+| IDENTIFICADOR        | nombre               | 1      | 13      | Nombre de tabla o campo      |
+| COMA                 | ,                    | 1      | 19      | Separador de lista           |
+| IDENTIFICADOR        | telefono             | 1      | 21      | Nombre de tabla o campo      |
+| DE                   | de                   | 1      | 30      | Palabra reservada FROM       |
+| IDENTIFICADOR        | usuarios             | 1      | 33      | Nombre de tabla o campo      |
+| INSERTAR             | insertar             | 2      | 1       | Token reconocido por lexer   |
+| EN                   | en                   | 2      | 10      | Token reconocido por lexer   |
+| IDENTIFICADOR        | productos            | 2      | 13      | Nombre de tabla o campo      |
+| VALORES              | valores              | 2      | 23      | Token reconocido por lexer   |
+| PARIZQ               | (                    | 2      | 31      | Token reconocido por lexer   |
+| NUMERO               | 1                    | 2      | 32      | Literal numerico             |
+| COMA                 | ,                    | 2      | 33      | Separador de lista           |
+| STRING_SIMPLE        | 'Silla'              | 2      | 35      | Token reconocido por lexer   |
+| COMA                 | ,                    | 2      | 42      | Separador de lista           |
+| NUMERO               | 49.9                 | 2      | 44      | Literal numerico             |
+| PARDER               | )                    | 2      | 48      | Token reconocido por lexer   |
+| ACTUALIZAR           | actualizar           | 3      | 1       | Token reconocido por lexer   |
+| IDENTIFICADOR        | empleados            | 3      | 12      | Nombre de tabla o campo      |
+| ASIGNAR              | asignar              | 3      | 22      | Token reconocido por lexer   |
+| IDENTIFICADOR        | edad                 | 3      | 30      | Nombre de tabla o campo      |
+| IGUAL                | =                    | 3      | 35      | Operador de igualdad         |
+| STRING_SIMPLE        | 'treinta'            | 3      | 37      | Token reconocido por lexer   |
+| DONDE                | donde                | 3      | 47      | Palabra reservada WHERE      |
+| IDENTIFICADOR        | id                   | 3      | 53      | Nombre de tabla o campo      |
+| IGUAL                | =                    | 3      | 56      | Operador de igualdad         |
+| NUMERO               | 1                    | 3      | 58      | Literal numerico             |
++----------------------+----------------------+--------+---------+------------------------------+
+Resultado del analisis sintactico:
+Análisis sintáctico exitoso.
+Arbol sintactico personalizado:
+PROGRAMA
+├── CONSULTA
+│   └── SELECCION
+│       ├── CAMPOS
+│       │   ├── CAMPO
+│       │   │   └── nombre
+│       │   └── CAMPO
+│       │       └── telefono
+│       └── TABLA
+│           └── usuarios
+├── INSERCION
+│   ├── TABLA
+│   │   └── productos
+│   └── VALORES_INSERTAR
+│       └── LISTA_VALORES
+│           ├── VALOR
+│           │   └── 1
+│           ├── VALOR
+│           │   └── 'Silla'
+│           └── VALOR
+│               └── 49.9
+└── ACTUALIZACION
+    ├── TABLA
+    │   └── empleados
+    ├── ASIGNACIONES
+    │   └── ASIGNACION
+    │       ├── edad
+    │       └── VALOR
+    │           └── 'treinta'
+    └── DONDE
+        └── CONDICION
+            └── CONDICION
+                ├── CAMPO
+                │   └── id
+                ├── OPERADOR
+                │   └── =
+                └── VALOR
+                    └── 1
+
+
+Resultado del analisis semantico:
+Total de errores semanticos encontrados: 3
+  Error semantico 1:
+    Linea: 1
+    Columna: 21
+    Descripcion: ERROR: la columna 'telefono' no existe en la tabla 'usuarios'.
+  Error semantico 2:
+    Linea: 2
+    Columna: 32
+    Descripcion: ERROR: el numero de valores (3) no coincide con el numero de columnas (4) de la tabla 'productos'.
+  Error semantico 3:
+    Linea: 3
+    Columna: 37
+    Descripcion: ERROR: tipo de dato incompatible en la columna 'edad' (se esperaba ENTERO).
+No se genero la traduccion: una consulta con errores semanticos no se traduce.

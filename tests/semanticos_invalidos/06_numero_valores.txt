@@ -1,0 +1,4 @@
+# Semantico invalido 6: numero de valores incorrecto en INSERTAR
+insertar en productos valores (1, 'Silla', 49.9)
+insertar en usuarios (id, nombre) valores (1, 'Ana', 30)
+insertar en productos (id, nombre, precio, categoria) valores (2, 'Mesa', 99, 'hogar'), (3, 'Lampara')

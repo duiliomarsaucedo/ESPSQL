@@ -1,0 +1,2 @@
+# Semantico valido 5: ENTRE, EN y COMO (parecido) combinados en un mismo DONDE, contra el catalogo semilla
+seleccionar nombre, precio de productos donde precio entre 10 y 100 y categoria en ('hogar', 'ropa', "juguetes") y nombre parecido 'S%'

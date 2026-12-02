@@ -1,0 +1,3 @@
+# Ejemplo valido 2
+# Demuestra separador coma y multiples identificadores
+seleccionar nombre, edad de empleados
