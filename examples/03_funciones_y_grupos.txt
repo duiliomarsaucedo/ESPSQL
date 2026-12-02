@@ -1,0 +1,4 @@
+# Ejemplo educativo: funciones de agregacion y agrupamiento sobre el catalogo inicial
+seleccionar categoria, contar(id) de productos agrupar por categoria ordenar por categoria
+seleccionar maximo(salario) de empleados donde edad > 30
+eliminar de productos donde categoria = 'descontinuado'

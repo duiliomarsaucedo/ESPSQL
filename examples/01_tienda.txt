@@ -1,0 +1,5 @@
+# Ejemplo educativo: inventario de una tienda
+crear tabla articulos (codigo entero clave_primaria, descripcion texto no nulo, precio dinero, existencia entero)
+insertar en articulos valores (1, 'Cuaderno', 25.50, 100), (2, 'Lapiz', 5, 500)
+actualizar articulos asignar existencia = 90 donde codigo = 1
+seleccionar descripcion, precio de articulos donde precio entre 1 y 50 ordenar por precio ascendente

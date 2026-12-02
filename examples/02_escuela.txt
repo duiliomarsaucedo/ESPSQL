@@ -1,0 +1,5 @@
+# Ejemplo educativo: control escolar
+crear tabla alumnos (matricula entero clave_primaria, nombre texto no nulo, calificacion decimal, inscrito booleano)
+insertar en alumnos (matricula, nombre, calificacion, inscrito) valores (100, 'Carla', 9.2, verdadero)
+seleccionar nombre, calificacion de alumnos donde inscrito = verdadero y calificacion >= 8
+mostrar tabla alumnos
