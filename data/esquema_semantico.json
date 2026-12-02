@@ -1,0 +1,32 @@
+{
+  "tablas": [
+    {
+      "nombre": "usuarios",
+      "columnas": [
+        { "nombre": "id",     "tipo": "ENTERO",   "restricciones": ["CLAVE_PRIMARIA"] },
+        { "nombre": "nombre", "tipo": "TEXTO",    "restricciones": ["NO_NULO"] },
+        { "nombre": "edad",   "tipo": "ENTERO",   "restricciones": [] },
+        { "nombre": "activo", "tipo": "BOOLEANO", "restricciones": [] }
+      ]
+    },
+    {
+      "nombre": "productos",
+      "columnas": [
+        { "nombre": "id",        "tipo": "ENTERO",  "restricciones": ["CLAVE_PRIMARIA"] },
+        { "nombre": "nombre",    "tipo": "TEXTO",   "restricciones": ["NO_NULO"] },
+        { "nombre": "precio",    "tipo": "DECIMAL", "restricciones": [] },
+        { "nombre": "categoria", "tipo": "TEXTO",   "restricciones": [] }
+      ]
+    },
+    {
+      "nombre": "empleados",
+      "columnas": [
+        { "nombre": "id",      "tipo": "ENTERO",  "restricciones": ["CLAVE_PRIMARIA"] },
+        { "nombre": "nombre",  "tipo": "TEXTO",   "restricciones": ["NO_NULO"] },
+        { "nombre": "edad",    "tipo": "ENTERO",  "restricciones": [] },
+        { "nombre": "salario", "tipo": "DECIMAL", "restricciones": [] },
+        { "nombre": "ingreso", "tipo": "FECHA",   "restricciones": [] }
+      ]
+    }
+  ]
+}
