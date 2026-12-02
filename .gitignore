@@ -1,0 +1,17 @@
+# Compilados
+out/
+*.class
+
+# ANTLR de editor
+.antlr/
+
+# IDE y sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# JDK locales
+oracleJdk*/
+jdk*/
